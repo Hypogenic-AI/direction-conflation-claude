@@ -1,0 +1,27 @@
+idea:
+  title: Direction Conflation
+  domain: machine_learning
+  hypothesis: 'There exist directions in the residual stream of neural networks that
+    have two very different interventional effects depending on context or layer,
+    due to the limited number of available directions relative to the possible dimensions
+    of encoded reality.
+
+    '
+  background:
+    description: 'Can we find a direction in the residual stream that clearly has
+      two very different interventional effects in different context or at different
+      layers? This seems inevitable, since there aren''t enough directions to encode
+      all the possible dimensions of reality you may want. But I haven''t seen it
+      yet except in cases that seem like "exceptions that prove the rule" like days
+      of the week (https://arxiv.org/abs/2405.14860)
+
+      '
+  metadata:
+    author: Ari Holtzman
+    source: IdeaHub
+    source_url: https://hypogenic.ai/ideahub/idea/wppB9sqtQPMBMefTwX8Z
+    idea_id: direction_conflation_20260408_150756_46961000
+    created_at: '2026-04-08T15:07:56.776161'
+    status: submitted
+    github_repo_name: direction-conflation-claude
+    github_repo_url: https://github.com/Hypogenic-AI/direction-conflation-claude
