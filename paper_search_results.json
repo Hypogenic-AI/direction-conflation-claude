@@ -1,0 +1,815 @@
+[
+  {
+    "paperId": "ca269e74084894dd4cc60134b50cebf52647849f",
+    "externalIds": {
+      "DOI": "10.1109/INMIC65900.2025.11348249",
+      "CorpusId": 285109015
+    },
+    "url": "https://www.semanticscholar.org/paper/ca269e74084894dd4cc60134b50cebf52647849f",
+    "title": "Cracking the Circuits: Mechanistic Interpretability in Large Language Models",
+    "year": 2025,
+    "citationCount": 0,
+    "openAccessPdf": {
+      "url": "",
+      "status": null,
+      "license": null,
+      "disclaimer": "Notice: Paper or abstract available at https://api.unpaywall.org/v2/10.1109/INMIC65900.2025.11348249?email=<INSERT_YOUR_EMAIL> or https://doi.org/10.1109/INMIC65900.2025.11348249, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "2318101983",
+        "name": "Dost Muhammad"
+      },
+      {
+        "authorId": "2355391293",
+        "name": "Muhammad Salman"
+      },
+      {
+        "authorId": "2337799662",
+        "name": "Mushtaq Ali"
+      },
+      {
+        "authorId": "3156701",
+        "name": "Malika Bendechache"
+      }
+    ],
+    "abstract": "Mechanistic interpretability aims to uncover how internal components of large language models (LLMs) contribute to their overall behaviour. While previous research has revealed interpretable circuits in small-scale transformers, the field still lacks a systematic and mathematically grounded framework for understanding, validating, and comparing interpretability techniques. In this paper, we introduce a unified formalism and taxonomy for mechanistic interpretability, defining core concepts such as modular circuits, representational superposition, and polysemantic neurons. We categorise interpretability methods based on granularity, causal influence, robustness to perturbation, and transferability across tasks. To demonstrate the utility of this framework, we analyse the GPT2-small model on the Indirect Object Identification (IOI) task using TransformerLens. Our findings reveal that attention heads 7.1 and 8.6 play a consistent and causal role in performing the name-mover function. Activation patching experiments show that restoring these components recovers over 90 % of performance lost due to input corruption, while ablating them results in a 27.3 % accuracy drop. These results provide empirical support for the existence of sparse, interpretable circuits that underpin model reasoning. Visualisations of patching curves and attention patterns further substantiate this behaviour. This study offers a principled methodology for mechanistic analysis in language models, bridging theoretical insights with empirical validation. The proposed framework supports the development of transparent, trustworthy, and controllable AI systems, with potential for extension to larger-scale models and safety-critical applications."
+  },
+  {
+    "paperId": "c6652d7ae7ad517ff2282e26df6034dc0e10a30e",
+    "externalIds": {
+      "ArXiv": "2512.05534",
+      "CorpusId": 283672481
+    },
+    "url": "https://www.semanticscholar.org/paper/c6652d7ae7ad517ff2282e26df6034dc0e10a30e",
+    "title": "A Unified Theory of Sparse Dictionary Learning in Mechanistic Interpretability: Piecewise Biconvexity and Spurious Minima",
+    "year": 2025,
+    "citationCount": 0,
+    "openAccessPdf": {
+      "url": "",
+      "status": null,
+      "license": null,
+      "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/2512.05534, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "2377114598",
+        "name": "Yiming Tang"
+      },
+      {
+        "authorId": "2397174552",
+        "name": "Harshvardhan Saini"
+      },
+      {
+        "authorId": "2320483585",
+        "name": "Zhaoqian Yao"
+      },
+      {
+        "authorId": "2407633353",
+        "name": "Zheng Lin"
+      },
+      {
+        "authorId": "2397318473",
+        "name": "Yizhen Liao"
+      },
+      {
+        "authorId": "2265514687",
+        "name": "Qianxiao Li"
+      },
+      {
+        "authorId": "2404429351",
+        "name": "Mengnan Du"
+      },
+      {
+        "authorId": "2288371929",
+        "name": "Dianbo Liu"
+      }
+    ],
+    "abstract": "As AI models achieve remarkable capabilities across diverse domains, understanding what representations they learn and how they encode concepts has become increasingly important for both scientific progress and trustworthy deployment. Recent works in mechanistic interpretability have widely reported that neural networks represent meaningful concepts as linear directions in their representation spaces and often encode diverse concepts in superposition. Various sparse dictionary learning (SDL) methods, including sparse autoencoders, transcoders, and crosscoders, are utilized to address this by training auxiliary models with sparsity constraints to disentangle these superposed concepts into monosemantic features. These methods are the backbone of modern mechanistic interpretability, yet in practice they consistently produce polysemantic features, feature absorption, and dead neurons, with very limited theoretical understanding of why these phenomena occur. Existing theoretical work is limited to tied-weight sparse autoencoders, leaving the broader family of SDL methods without formal grounding. We develop the first unified theoretical framework that casts all major SDL variants as a single piecewise biconvex optimization problem, and characterize its global solution set, non-identifiability, and spurious optima. This analysis yields principled explanations for feature absorption and dead neurons. To expose these pathologies under full ground-truth access, we introduce the Linear Representation Bench. Guided by our theory, we propose feature anchoring, a novel technique that restores SDL identifiability, substantially improving feature recovery across synthetic benchmarks and real neural representations."
+  },
+  {
+    "paperId": "ecea0803fb189a65b596247249689a471a14be85",
+    "externalIds": {
+      "DBLP": "conf/xai4cv/DreyerPVSL24",
+      "ArXiv": "2404.06453",
+      "DOI": "10.48550/arXiv.2404.06453",
+      "CorpusId": 269010084
+    },
+    "url": "https://www.semanticscholar.org/paper/ecea0803fb189a65b596247249689a471a14be85",
+    "title": "PURE: Turning Polysemantic Neurons Into Pure Features by Identifying Relevant Circuits",
+    "year": 2024,
+    "citationCount": 23,
+    "openAccessPdf": {
+      "url": "",
+      "status": null,
+      "license": null,
+      "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/2404.06453, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "2126051719",
+        "name": "Maximilian Dreyer"
+      },
+      {
+        "authorId": "2295733320",
+        "name": "Erblina Purelku"
+      },
+      {
+        "authorId": "1441978593",
+        "name": "Johanna Vielhaben"
+      },
+      {
+        "authorId": "2242938198",
+        "name": "Wojciech Samek"
+      },
+      {
+        "authorId": "3633358",
+        "name": "S. Lapuschkin"
+      }
+    ],
+    "abstract": "The field of mechanistic interpretability aims to study the role of individual neurons in Deep Neural Networks. Single neurons, however, have the capability to act polysemantically and encode for multiple (unrelated) features, which renders their interpretation difficult. We present a method for disentangling polysemanticity of any Deep Neural Network by decomposing a polysemantic neuron into multiple monosemantic\"virtual\"neurons. This is achieved by identifying the relevant sub-graph (\"circuit\") for each\"pure\"feature. We demonstrate how our approach allows us to find and disentangle various polysemantic units of ResNet models trained on ImageNet. While evaluating feature visualizations using CLIP, our method effectively disentangles representations, improving upon methods based on neuron activations. Our code is available at https://github.com/maxdreyer/PURE."
+  },
+  {
+    "paperId": "b9617f2bcb773e8a1860c7ca493f66ac30fd2660",
+    "externalIds": {
+      "DBLP": "journals/corr/abs-2508-16950",
+      "ArXiv": "2508.16950",
+      "DOI": "10.48550/arXiv.2508.16950",
+      "CorpusId": 280710652
+    },
+    "url": "https://www.semanticscholar.org/paper/b9617f2bcb773e8a1860c7ca493f66ac30fd2660",
+    "title": "Disentangling Polysemantic Neurons with a Null-Calibrated Polysemanticity Index and Causal Patch Interventions",
+    "year": 2025,
+    "citationCount": 0,
+    "openAccessPdf": {
+      "url": "",
+      "status": null,
+      "license": null,
+      "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/2508.16950, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "3278519",
+        "name": "Manan Gupta"
+      },
+      {
+        "authorId": "2280657418",
+        "name": "Dhruv Kumar"
+      }
+    ],
+    "abstract": "Neural networks often contain polysemantic neurons that respond to multiple, sometimes unrelated, features, complicating mechanistic interpretability. We introduce the Polysemanticity Index (PSI), a null-calibrated metric that quantifies when a neuron's top activations decompose into semantically distinct clusters. PSI multiplies three independently calibrated components: geometric cluster quality (S), alignment to labeled categories (Q), and open-vocabulary semantic distinctness via CLIP (D). On a pretrained ResNet-50 evaluated with Tiny-ImageNet images, PSI identifies neurons whose activation sets split into coherent, nameable prototypes, and reveals strong depth trends: later layers exhibit substantially higher PSI than earlier layers. We validate our approach with robustness checks (varying hyperparameters, random seeds, and cross-encoder text heads), breadth analyses (comparing class-only vs. open-vocabulary concepts), and causal patch-swap interventions. In particular, aligned patch replacements increase target-neuron activation significantly more than non-aligned, random, shuffled-position, or ablate-elsewhere controls. PSI thus offers a principled and practical lever for discovering, quantifying, and studying polysemantic units in neural networks."
+  },
+  {
+    "paperId": "6247d7bb9093b4f6c222c6c224b3df4335d4b8bd",
+    "externalIds": {
+      "ArXiv": "2301.04709",
+      "DBLP": "journals/jmlr/GeigerIZCC0AWGP25",
+      "CorpusId": 255749463
+    },
+    "url": "https://www.semanticscholar.org/paper/6247d7bb9093b4f6c222c6c224b3df4335d4b8bd",
+    "title": "Causal Abstraction: A Theoretical Foundation for Mechanistic Interpretability",
+    "year": 2023,
+    "citationCount": 126,
+    "openAccessPdf": {
+      "url": "",
+      "status": null,
+      "license": null,
+      "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/2301.04709, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "80833908",
+        "name": "Atticus Geiger"
+      },
+      {
+        "authorId": "41047991",
+        "name": "D. Ibeling"
+      },
+      {
+        "authorId": "2186302293",
+        "name": "Amir Zur"
+      },
+      {
+        "authorId": "2310329680",
+        "name": "Maheep Chaudhary"
+      },
+      {
+        "authorId": "2310332823",
+        "name": "Sonakshi Chauhan"
+      },
+      {
+        "authorId": "2145739230",
+        "name": "Jing Huang"
+      },
+      {
+        "authorId": "1575802390",
+        "name": "Aryaman Arora"
+      },
+      {
+        "authorId": "47039337",
+        "name": "Zhengxuan Wu"
+      },
+      {
+        "authorId": "2280334415",
+        "name": "Noah D. Goodman"
+      },
+      {
+        "authorId": "2280333621",
+        "name": "Christopher Potts"
+      },
+      {
+        "authorId": "8938047",
+        "name": "Thomas F. Icard"
+      }
+    ],
+    "abstract": "Causal abstraction provides a theoretical foundation for mechanistic interpretability, the field concerned with providing intelligible algorithms that are faithful simplifications of the known, but opaque low-level details of black box AI models. Our contributions are (1) generalizing the theory of causal abstraction from mechanism replacement (i.e., hard and soft interventions) to arbitrary mechanism transformation (i.e., functionals from old mechanisms to new mechanisms), (2) providing a flexible, yet precise formalization for the core concepts of polysemantic neurons, the linear representation hypothesis, modular features, and graded faithfulness, and (3) unifying a variety of mechanistic interpretability methods in the common language of causal abstraction, namely, activation and path patching, causal mediation analysis, causal scrubbing, causal tracing, circuit analysis, concept erasure, sparse autoencoders, differential binary masking, distributed alignment search, and steering."
+  },
+  {
+    "paperId": "866fa6d1252aba3ae9f08bf962dd6d2a5dc42d3c",
+    "externalIds": {
+      "DBLP": "journals/corr/abs-2602-11180",
+      "ArXiv": "2602.11180",
+      "DOI": "10.48550/arXiv.2602.11180",
+      "CorpusId": 285540847
+    },
+    "url": "https://www.semanticscholar.org/paper/866fa6d1252aba3ae9f08bf962dd6d2a5dc42d3c",
+    "title": "Mechanistic Interpretability for Large Language Model Alignment: Progress, Challenges, and Future Directions",
+    "year": 2026,
+    "citationCount": 2,
+    "openAccessPdf": {
+      "url": "",
+      "status": null,
+      "license": null,
+      "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/2602.11180, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "2363576119",
+        "name": "Usman Naseem"
+      }
+    ],
+    "abstract": "Large language models (LLMs) have achieved remarkable capabilities across diverse tasks, yet their internal decision-making processes remain largely opaque. Mechanistic interpretability (i.e., the systematic study of how neural networks implement algorithms through their learned representations and computational structures) has emerged as a critical research direction for understanding and aligning these models. This paper surveys recent progress in mechanistic interpretability techniques applied to LLM alignment, examining methods ranging from circuit discovery to feature visualization, activation steering, and causal intervention. We analyze how interpretability insights have informed alignment strategies including reinforcement learning from human feedback (RLHF), constitutional AI, and scalable oversight. Key challenges are identified, including the superposition hypothesis, polysemanticity of neurons, and the difficulty of interpreting emergent behaviors in large-scale models. We propose future research directions focusing on automated interpretability, cross-model generalization of circuits, and the development of interpretability-driven alignment techniques that can scale to frontier models."
+  },
+  {
+    "paperId": "63832a9155720a52f9b2f209a25f5d686f6d7b84",
+    "externalIds": {
+      "DOI": "10.1109/ICDSAAI65575.2025.11011640",
+      "CorpusId": 279002573
+    },
+    "url": "https://www.semanticscholar.org/paper/63832a9155720a52f9b2f209a25f5d686f6d7b84",
+    "title": "Exploring Mechanistic Interpretability in Large Language Models: Challenges, Approaches, and Insights",
+    "year": 2025,
+    "citationCount": 13,
+    "openAccessPdf": {
+      "url": "",
+      "status": null,
+      "license": null,
+      "disclaimer": "Notice: Paper or abstract available at https://api.unpaywall.org/v2/10.1109/ICDSAAI65575.2025.11011640?email=<INSERT_YOUR_EMAIL> or https://doi.org/10.1109/ICDSAAI65575.2025.11011640, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "2364182156",
+        "name": "Sandeep Reddy Gantla"
+      }
+    ],
+    "abstract": "Recent advances in large language models (LLMs) have significantly enhanced their performance across a wide array of tasks. However, the lack of interpretability has become a critical concern, particularly as these models grow in size and complexity. Mechanistic interpretability seeks to uncover the internal workings of neural networks, offering valuable insights into their decision-making processes, biases, and potential safety risks. This survey delves into the emerging field of mechanistic interpretability for LLMs, emphasizing the need to reverse-engineer these models to ensure ethical and reliable AI systems. We provide a comprehensive examination of key techniques, including feature representation, circuit analysis, and causal intervention methods. The survey also discusses challenges such as polysemanticity and superposition, which complicate the understanding of individual model components. By exploring these frontiers, the paper highlights the importance of mechanistic interpretability in improving model transparency, robustness, and alignment with human values, while identifying open challenges in the field."
+  },
+  {
+    "paperId": "4dc5c2678ada616b9081a93a23f06fbc632a7144",
+    "externalIds": {
+      "ArXiv": "2505.03368",
+      "DBLP": "journals/corr/abs-2505-03368",
+      "DOI": "10.48550/arXiv.2505.03368",
+      "CorpusId": 278339325
+    },
+    "url": "https://www.semanticscholar.org/paper/4dc5c2678ada616b9081a93a23f06fbc632a7144",
+    "title": "Geospatial Mechanistic Interpretability of Large Language Models",
+    "year": 2025,
+    "citationCount": 2,
+    "openAccessPdf": {
+      "url": "",
+      "status": null,
+      "license": null,
+      "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/2505.03368, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "2741769",
+        "name": "S. D. Sabbata"
+      },
+      {
+        "authorId": "1726978",
+        "name": "Stefano Mizzaro"
+      },
+      {
+        "authorId": "3445334",
+        "name": "Kevin Roitero"
+      }
+    ],
+    "abstract": "Large Language Models (LLMs) have demonstrated unprecedented capabilities across various natural language processing tasks. Their ability to process and generate viable text and code has made them ubiquitous in many fields, while their deployment as knowledge bases and\"reasoning\"tools remains an area of ongoing research. In geography, a growing body of literature has been focusing on evaluating LLMs' geographical knowledge and their ability to perform spatial reasoning. However, very little is still known about the internal functioning of these models, especially about how they process geographical information. In this chapter, we establish a novel framework for the study of geospatial mechanistic interpretability - using spatial analysis to reverse engineer how LLMs handle geographical information. Our aim is to advance our understanding of the internal representations that these complex models generate while processing geographical information - what one might call\"how LLMs think about geographic information\"if such phrasing was not an undue anthropomorphism. We first outline the use of probing in revealing internal structures within LLMs. We then introduce the field of mechanistic interpretability, discussing the superposition hypothesis and the role of sparse autoencoders in disentangling polysemantic internal representations of LLMs into more interpretable, monosemantic features. In our experiments, we use spatial autocorrelation to show how features obtained for placenames display spatial patterns related to their geographic location and can thus be interpreted geospatially, providing insights into how these models process geographical information. We conclude by discussing how our framework can help shape the study and use of foundation models in geography."
+  },
+  {
+    "paperId": "32bcacc81c3e5f0d2252434a5cbd5795558644c7",
+    "externalIds": {
+      "DOI": "10.1145/3787104",
+      "CorpusId": 284964856
+    },
+    "url": "https://www.semanticscholar.org/paper/32bcacc81c3e5f0d2252434a5cbd5795558644c7",
+    "title": "Bridging the Black Box: A Survey on Mechanistic Interpretability in AI",
+    "year": 2026,
+    "citationCount": 2,
+    "openAccessPdf": {
+      "url": "",
+      "status": null,
+      "license": null,
+      "disclaimer": "Notice: Paper or abstract available at https://api.unpaywall.org/v2/10.1145/3787104?email=<INSERT_YOUR_EMAIL> or https://doi.org/10.1145/3787104, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "2214759766",
+        "name": "Shriyank Somvanshi"
+      },
+      {
+        "authorId": "2330238653",
+        "name": "Md Monzurul Islam"
+      },
+      {
+        "authorId": "2269141062",
+        "name": "Amir Rafe"
+      },
+      {
+        "authorId": "2345922871",
+        "name": "Anannya Ghosh Tusti"
+      },
+      {
+        "authorId": "2355350887",
+        "name": "Arkajyoti Chakraborty"
+      },
+      {
+        "authorId": "2406265359",
+        "name": "Anika Baitullah"
+      },
+      {
+        "authorId": "2365995745",
+        "name": "Tausif Islam Chowdhury"
+      },
+      {
+        "authorId": "107679146",
+        "name": "Nawaf Alnawmasi"
+      },
+      {
+        "authorId": "3327201",
+        "name": "Anandi K. Dutta"
+      },
+      {
+        "authorId": "2330229651",
+        "name": "Subasish Das"
+      }
+    ],
+    "abstract": "Mechanistic interpretability seeks to reverse-engineer the internal logic of neural networks by uncovering human-understandable circuits, algorithms, and causal structures that drive model behavior. Unlike post hoc explanations that describe what models do, this paradigm focuses on why and how they compute, tracing information flow through neurons, attention heads, and activation pathways. This survey provides a high-level synthesis of the field-highlighting its motivation, conceptual foundations, and methodological taxonomy rather than enumerating individual techniques. We organize mechanistic interpretability across three abstraction layers\u2014neurons, circuits, and algorithms\u2014and three evaluation perspectives: behavioral, counterfactual, and causal. We further discuss representative approaches and toolchains that enable structural analysis of modern AI systems, outlining how mechanistic interpretability bridges theoretical insights with practical transparency. Despite rapid progress, challenges persist in scaling these analyses to frontier models, resolving polysemantic representations, and establishing standardized causal benchmarks. By connecting historical evolution, current methodologies, and emerging research directions, this survey aims to provide an integrative framework for understanding how mechanistic interpretability can support transparency, reliability, and governance in large-scale AI."
+  },
+  {
+    "paperId": "82642b3045357adf0b49575d95ca91e1a01494cf",
+    "externalIds": {
+      "DBLP": "journals/corr/abs-2504-08842",
+      "ArXiv": "2504.08842",
+      "DOI": "10.48550/arXiv.2504.08842",
+      "CorpusId": 277780957
+    },
+    "url": "https://www.semanticscholar.org/paper/82642b3045357adf0b49575d95ca91e1a01494cf",
+    "title": "Towards Combinatorial Interpretability of Neural Computation",
+    "year": 2025,
+    "citationCount": 8,
+    "openAccessPdf": {
+      "url": "",
+      "status": null,
+      "license": null,
+      "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/2504.08842, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "2322505957",
+        "name": "Micah Adler"
+      },
+      {
+        "authorId": "3311387",
+        "name": "Dan Alistarh"
+      },
+      {
+        "authorId": "2613669",
+        "name": "N. Shavit"
+      }
+    ],
+    "abstract": "We introduce combinatorial interpretability, a methodology for understanding neural computation by analyzing the combinatorial structures in the sign-based categorization of a network's weights and biases. We demonstrate its power through feature channel coding, a theory that explains how neural networks compute Boolean expressions and potentially underlies other categories of neural network computation. According to this theory, features are computed via feature channels: unique cross-neuron encodings shared among the inputs the feature operates on. Because different feature channels share neurons, the neurons are polysemantic and the channels interfere with one another, making the computation appear inscrutable. We show how to decipher these computations by analyzing a network's feature channel coding, offering complete mechanistic interpretations of several small neural networks that were trained with gradient descent. Crucially, this is achieved via static combinatorial analysis of the weight matrices, without examining activations or training new autoencoding networks. Feature channel coding reframes the superposition hypothesis, shifting the focus from neuron activation directionality in high-dimensional space to the combinatorial structure of codes. It also allows us for the first time to exactly quantify and explain the relationship between a network's parameter size and its computational capacity (i.e. the set of features it can compute with low error), a relationship that is implicitly at the core of many modern scaling laws. Though our initial studies of feature channel coding are restricted to Boolean functions, we believe they provide a rich, controlled, and informative research space, and that the path we propose for combinatorial interpretation of neural computation can provide a basis for understanding both artificial and biological neural circuits."
+  },
+  {
+    "paperId": "334d77659abb61933014a160b2dc1180e2f38709",
+    "externalIds": {
+      "DBLP": "journals/corr/abs-2501-16374",
+      "ArXiv": "2501.16374",
+      "DOI": "10.48550/arXiv.2501.16374",
+      "CorpusId": 275932611
+    },
+    "url": "https://www.semanticscholar.org/paper/334d77659abb61933014a160b2dc1180e2f38709",
+    "title": "SAFR: Neuron Redistribution for Interpretability",
+    "year": 2025,
+    "citationCount": 2,
+    "openAccessPdf": {
+      "url": "",
+      "status": null,
+      "license": null,
+      "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/2501.16374, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "2327019069",
+        "name": "Ruidi Chang"
+      },
+      {
+        "authorId": "2327034624",
+        "name": "Chunyuan Deng"
+      },
+      {
+        "authorId": "7315244",
+        "name": "Hanjie Chen"
+      }
+    ],
+    "abstract": "Superposition refers to encoding representations of multiple features within a single neuron, which is common in deep neural networks. This property allows neurons to combine and represent multiple features, enabling the model to capture intricate information and handle complex tasks. Despite promising performance, the model's interpretability has been diminished. This paper presents a novel approach to enhance model interpretability by regularizing feature superposition. We introduce SAFR, which simply applies regularizations to the loss function to promote monosemantic representations for important tokens while encouraging polysemanticity for correlated token pairs, where important tokens and correlated token pairs are identified via VMASK and attention weights respectively. We evaluate SAFR with a transformer model on two classification tasks. Experiments demonstrate the effectiveness of SAFR in improving model interpretability without compromising prediction performance. Besides, SAFR provides explanations by visualizing the neuron allocation within the intermediate layers."
+  },
+  {
+    "paperId": "f94957d2a8bc13aaf4a29cbdcfc941cf4e32b7bf",
+    "externalIds": {
+      "ArXiv": "2510.04500",
+      "DBLP": "journals/corr/abs-2510-04500",
+      "DOI": "10.48550/arXiv.2510.04500",
+      "CorpusId": 281843131
+    },
+    "url": "https://www.semanticscholar.org/paper/f94957d2a8bc13aaf4a29cbdcfc941cf4e32b7bf",
+    "title": "Expand Neurons, Not Parameters",
+    "year": 2025,
+    "citationCount": 0,
+    "openAccessPdf": {
+      "url": "",
+      "status": null,
+      "license": null,
+      "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/2510.04500, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "2303341603",
+        "name": "Linghao Kong"
+      },
+      {
+        "authorId": "2305405085",
+        "name": "Inimai Subramanian"
+      },
+      {
+        "authorId": "46253648",
+        "name": "Yonadav Shavit"
+      },
+      {
+        "authorId": "2322505957",
+        "name": "Micah Adler"
+      },
+      {
+        "authorId": "3311387",
+        "name": "Dan Alistarh"
+      },
+      {
+        "authorId": "2613669",
+        "name": "N. Shavit"
+      }
+    ],
+    "abstract": "This work demonstrates how increasing the number of neurons in a network without increasing its number of non-zero parameters improves performance. We show that this gain corresponds with a decrease in interference between multiple features that would otherwise share the same neurons. To reduce such entanglement at a fixed non-zero parameter count, we introduce Fixed Parameter Expansion (FPE): replace a neuron with multiple children and partition the parent's weights disjointly across them, so that each child inherits a non-overlapping subset of connections. On symbolic tasks, specifically Boolean code problems, clause-aligned FPE systematically reduces polysemanticity metrics and yields higher task accuracy. Notably, random splits of neuron weights approximate these gains, indicating that reduced collisions, not precise assignment, are a primary driver. Consistent with the superposition hypothesis, the benefits of FPE grow with increasing interference: when polysemantic load is high, accuracy improvements are the largest. Transferring these insights to real models (classifiers over CLIP embeddings and deeper multilayer networks) we find that widening networks while maintaining a constant non-zero parameter count consistently increases accuracy. These results identify an interpretability-grounded mechanism to leverage width against superposition, improving performance without increasing the number of non-zero parameters. Such a direction is well matched to modern accelerators, where memory movement of non-zero parameters, rather than raw compute, is the dominant bottleneck."
+  },
+  {
+    "paperId": "cbb4b33dda6dde2b6c20c89ab3ad1e55afc2f8ca",
+    "externalIds": {
+      "DBLP": "journals/corr/abs-2410-07656",
+      "ArXiv": "2410.07656",
+      "DOI": "10.48550/arXiv.2410.07656",
+      "CorpusId": 273234149
+    },
+    "url": "https://www.semanticscholar.org/paper/cbb4b33dda6dde2b6c20c89ab3ad1e55afc2f8ca",
+    "title": "Mechanistic Permutability: Match Features Across Layers",
+    "year": 2024,
+    "citationCount": 14,
+    "openAccessPdf": {
+      "url": "",
+      "status": null,
+      "license": null,
+      "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/2410.07656, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "2125004220",
+        "name": "Nikita Balagansky"
+      },
+      {
+        "authorId": "2296717926",
+        "name": "Ian Maksimov"
+      },
+      {
+        "authorId": "48418468",
+        "name": "Daniil Gavrilov"
+      }
+    ],
+    "abstract": "Understanding how features evolve across layers in deep neural networks is a fundamental challenge in mechanistic interpretability, particularly due to polysemanticity and feature superposition. While Sparse Autoencoders (SAEs) have been used to extract interpretable features from individual layers, aligning these features across layers has remained an open problem. In this paper, we introduce SAE Match, a novel, data-free method for aligning SAE features across different layers of a neural network. Our approach involves matching features by minimizing the mean squared error between the folded parameters of SAEs, a technique that incorporates activation thresholds into the encoder and decoder weights to account for differences in feature scales. Through extensive experiments on the Gemma 2 language model, we demonstrate that our method effectively captures feature evolution across layers, improving feature matching quality. We also show that features persist over several layers and that our approach can approximate hidden states across layers. Our work advances the understanding of feature dynamics in neural networks and provides a new tool for mechanistic interpretability studies."
+  },
+  {
+    "paperId": "9d125f45b1d2dea01f05281470bc08e12b6c7cba",
+    "externalIds": {
+      "DBLP": "journals/corr/abs-2209-10652",
+      "ArXiv": "2209.10652",
+      "DOI": "10.48550/arXiv.2209.10652",
+      "CorpusId": 252439050
+    },
+    "url": "https://www.semanticscholar.org/paper/9d125f45b1d2dea01f05281470bc08e12b6c7cba",
+    "title": "Toy Models of Superposition",
+    "year": 2022,
+    "citationCount": 691,
+    "openAccessPdf": {
+      "url": "http://arxiv.org/pdf/2209.10652",
+      "status": "GREEN",
+      "license": null,
+      "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/2209.10652, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "2866708",
+        "name": "Nelson Elhage"
+      },
+      {
+        "authorId": "2162194147",
+        "name": "Tristan Hume"
+      },
+      {
+        "authorId": "2061321863",
+        "name": "Catherine Olsson"
+      },
+      {
+        "authorId": "2833768",
+        "name": "Nicholas Schiefer"
+      },
+      {
+        "authorId": "103143311",
+        "name": "T. Henighan"
+      },
+      {
+        "authorId": "49604482",
+        "name": "Shauna Kravec"
+      },
+      {
+        "authorId": "1573482302",
+        "name": "Zac Hatfield-Dodds"
+      },
+      {
+        "authorId": "3112577",
+        "name": "R. Lasenby"
+      },
+      {
+        "authorId": "1943097969",
+        "name": "Dawn Drain"
+      },
+      {
+        "authorId": "2109064358",
+        "name": "Carol Chen"
+      },
+      {
+        "authorId": "1785346",
+        "name": "R. Grosse"
+      },
+      {
+        "authorId": "52238703",
+        "name": "Sam McCandlish"
+      },
+      {
+        "authorId": "2053807409",
+        "name": "Jared Kaplan"
+      },
+      {
+        "authorId": "2698777",
+        "name": "Dario Amodei"
+      },
+      {
+        "authorId": "145233583",
+        "name": "M. Wattenberg"
+      },
+      {
+        "authorId": "2287268442",
+        "name": "Chris Olah"
+      }
+    ],
+    "abstract": "Neural networks often pack many unrelated concepts into a single neuron - a puzzling phenomenon known as 'polysemanticity' which makes interpretability much more challenging. This paper provides a toy model where polysemanticity can be fully understood, arising as a result of models storing additional sparse features in\"superposition.\"We demonstrate the existence of a phase change, a surprising connection to the geometry of uniform polytopes, and evidence of a link to adversarial examples. We also discuss potential implications for mechanistic interpretability."
+  },
+  {
+    "paperId": "06e432a53b87dcca26544c3c737616ac546a769c",
+    "externalIds": {
+      "DBLP": "journals/corr/abs-2305-03452",
+      "ArXiv": "2305.03452",
+      "DOI": "10.48550/arXiv.2305.03452",
+      "CorpusId": 258547249
+    },
+    "url": "https://www.semanticscholar.org/paper/06e432a53b87dcca26544c3c737616ac546a769c",
+    "title": "A technical note on bilinear layers for interpretability",
+    "year": 2023,
+    "citationCount": 10,
+    "openAccessPdf": {
+      "url": "http://arxiv.org/pdf/2305.03452",
+      "status": "CLOSED",
+      "license": null,
+      "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/2305.03452, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "2106414883",
+        "name": "Lee D. Sharkey"
+      }
+    ],
+    "abstract": "The ability of neural networks to represent more features than neurons makes interpreting them challenging. This phenomenon, known as superposition, has spurred efforts to find architectures that are more interpretable than standard multilayer perceptrons (MLPs) with elementwise activation functions. In this note, I examine bilinear layers, which are a type of MLP layer that are mathematically much easier to analyze while simultaneously performing better than standard MLPs. Although they are nonlinear functions of their input, I demonstrate that bilinear layers can be expressed using only linear operations and third order tensors. We can integrate this expression for bilinear layers into a mathematical framework for transformer circuits, which was previously limited to attention-only transformers. These results suggest that bilinear layers are easier to analyze mathematically than current architectures and thus may lend themselves to deeper safety insights by allowing us to talk more formally about circuits in neural networks. Additionally, bilinear layers may offer an alternative path for mechanistic interpretability through understanding the mechanisms of feature construction instead of enumerating a (potentially exponentially) large number of features in large models."
+  },
+  {
+    "paperId": "18228c8d1623dc848f0c73f7c7fa9751785f9d29",
+    "externalIds": {
+      "ArXiv": "2408.05451",
+      "DBLP": "journals/corr/abs-2408-05451",
+      "DOI": "10.48550/arXiv.2408.05451",
+      "CorpusId": 271854778
+    },
+    "url": "https://www.semanticscholar.org/paper/18228c8d1623dc848f0c73f7c7fa9751785f9d29",
+    "title": "Mathematical Models of Computation in Superposition",
+    "year": 2024,
+    "citationCount": 24,
+    "openAccessPdf": {
+      "url": "",
+      "status": null,
+      "license": null,
+      "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/2408.05451, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "2305837065",
+        "name": "Kaarel H\u00e4nni"
+      },
+      {
+        "authorId": "2302154727",
+        "name": "Jake Mendel"
+      },
+      {
+        "authorId": "2315921940",
+        "name": "Dmitry Vaintrob"
+      },
+      {
+        "authorId": "2307002182",
+        "name": "Lawrence Chan"
+      }
+    ],
+    "abstract": "Superposition -- when a neural network represents more ``features'' than it has dimensions -- seems to pose a serious challenge to mechanistically interpreting current AI systems. Existing theory work studies \\emph{representational} superposition, where superposition is only used when passing information through bottlenecks. In this work, we present mathematical models of \\emph{computation} in superposition, where superposition is actively helpful for efficiently accomplishing the task. We first construct a task of efficiently emulating a circuit that takes the AND of the $\\binom{m}{2}$ pairs of each of $m$ features. We construct a 1-layer MLP that uses superposition to perform this task up to $\\varepsilon$-error, where the network only requires $\\tilde{O}(m^{\\frac{2}{3}})$ neurons, even when the input features are \\emph{themselves in superposition}. We generalize this construction to arbitrary sparse boolean circuits of low depth, and then construct ``error correction'' layers that allow deep fully-connected networks of width $d$ to emulate circuits of width $\\tilde{O}(d^{1.5})$ and \\emph{any} polynomial depth. We conclude by providing some potential applications of our work for interpreting neural networks that implement computation in superposition."
+  },
+  {
+    "paperId": "cedad49832e52061719794c9e0b97b1aba948259",
+    "externalIds": {
+      "ArXiv": "2412.16168",
+      "DBLP": "journals/corr/abs-2412-16168",
+      "DOI": "10.48550/arXiv.2412.16168",
+      "CorpusId": 274982669
+    },
+    "url": "https://www.semanticscholar.org/paper/cedad49832e52061719794c9e0b97b1aba948259",
+    "title": "Superposition through Active Learning lens",
+    "year": 2024,
+    "citationCount": 0,
+    "openAccessPdf": {
+      "url": "",
+      "status": null,
+      "license": null,
+      "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/2412.16168, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "17663134",
+        "name": "Akanksha Devkar"
+      }
+    ],
+    "abstract": "Superposition or Neuron Polysemanticity are important concepts in the field of interpretability and one might say they are these most intricately beautiful blockers in our path of decoding the Machine Learning black-box. The idea behind this paper is to examine whether it is possible to decode Superposition using Active Learning methods. While it seems that Superposition is an attempt to arrange more features in smaller space to better utilize the limited resources, it might be worth inspecting if Superposition is dependent on any other factors. This paper uses CIFAR-10 and Tiny ImageNet image datasets and the ResNet18 model and compares Baseline and Active Learning models and the presence of Superposition in them is inspected across multiple criteria, including t-SNE visualizations, cosine similarity histograms, Silhouette Scores, and Davies-Bouldin Indexes. Contrary to our expectations, the active learning model did not significantly outperform the baseline in terms of feature separation and overall accuracy. This suggests that non-informative sample selection and potential overfitting to uncertain samples may have hindered the active learning model's ability to generalize better suggesting more sophisticated approaches might be needed to decode superposition and potentially reduce it."
+  },
+  {
+    "paperId": "7471d03a0a72a56b57326792763d9eb9539831d9",
+    "externalIds": {
+      "ArXiv": "2501.06254",
+      "DBLP": "journals/corr/abs-2501-06254",
+      "DOI": "10.48550/arXiv.2501.06254",
+      "CorpusId": 275471296
+    },
+    "url": "https://www.semanticscholar.org/paper/7471d03a0a72a56b57326792763d9eb9539831d9",
+    "title": "Rethinking Evaluation of Sparse Autoencoders through the Representation of Polysemous Words",
+    "year": 2025,
+    "citationCount": 11,
+    "openAccessPdf": {
+      "url": "",
+      "status": null,
+      "license": null,
+      "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/2501.06254, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "2200541567",
+        "name": "Gouki Minegishi"
+      },
+      {
+        "authorId": "2052903664",
+        "name": "Hiroki Furuta"
+      },
+      {
+        "authorId": "1715282",
+        "name": "Yusuke Iwasawa"
+      },
+      {
+        "authorId": "2241471533",
+        "name": "Yutaka Matsuo"
+      }
+    ],
+    "abstract": "Sparse autoencoders (SAEs) have gained a lot of attention as a promising tool to improve the interpretability of large language models (LLMs) by mapping the complex superposition of polysemantic neurons into monosemantic features and composing a sparse dictionary of words. However, traditional performance metrics like Mean Squared Error and L0 sparsity ignore the evaluation of the semantic representational power of SAEs -- whether they can acquire interpretable monosemantic features while preserving the semantic relationship of words. For instance, it is not obvious whether a learned sparse feature could distinguish different meanings in one word. In this paper, we propose a suite of evaluations for SAEs to analyze the quality of monosemantic features by focusing on polysemous words. Our findings reveal that SAEs developed to improve the MSE-L0 Pareto frontier may confuse interpretability, which does not necessarily enhance the extraction of monosemantic features. The analysis of SAEs with polysemous words can also figure out the internal mechanism of LLMs; deeper layers and the Attention module contribute to distinguishing polysemy in a word. Our semantics focused evaluation offers new insights into the polysemy and the existing SAE objective and contributes to the development of more practical SAEs."
+  },
+  {
+    "paperId": "638ce57a537edd24f9f63577bb4cd9bc2deada58",
+    "externalIds": {
+      "ArXiv": "2602.22253",
+      "DBLP": "journals/corr/abs-2602-22253",
+      "DOI": "10.48550/arXiv.2602.22253",
+      "CorpusId": 286083273
+    },
+    "url": "https://www.semanticscholar.org/paper/638ce57a537edd24f9f63577bb4cd9bc2deada58",
+    "title": "AR&D: A Framework for Retrieving and Describing Concepts for Interpreting AudioLLMs",
+    "year": 2026,
+    "citationCount": 0,
+    "openAccessPdf": {
+      "url": "",
+      "status": null,
+      "license": null,
+      "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/2602.22253, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "2072738629",
+        "name": "T. Chowdhury"
+      },
+      {
+        "authorId": "2338272411",
+        "name": "Ta Duc Huy"
+      },
+      {
+        "authorId": "2365376323",
+        "name": "Siqi Pan"
+      },
+      {
+        "authorId": "2329184200",
+        "name": "Jeremy Stoddard"
+      },
+      {
+        "authorId": "2347862120",
+        "name": "Zhibin Liao"
+      }
+    ],
+    "abstract": "Despite strong performance in audio perception tasks, large audio-language models (AudioLLMs) remain opaque to interpretation. A major factor behind this lack of interpretability is that individual neurons in these models frequently activate in response to several unrelated concepts. We introduce the first mechanistic interpretability framework for AudioLLMs, leveraging sparse autoencoders (SAEs) to disentangle polysemantic activations into monosemantic features. Our pipeline identifies representative audio clips, assigns meaningful names via automated captioning, and validates concepts through human evaluation and steering. Experiments show that AudioLLMs encode structured and interpretable features, enhancing transparency and control. This work provides a foundation for trustworthy deployment in high-stakes domains and enables future extensions to larger models, multilingual audio, and more fine-grained paralinguistic features. Project URL: https://townim-faisal.github.io/AutoInterpret-AudioLLM/"
+  },
+  {
+    "paperId": "2d69b4fd36ad818fb14fa42de5cd1eb2712a0c6f",
+    "externalIds": {
+      "DOI": "10.1029/2025jh000769",
+      "CorpusId": 281646867
+    },
+    "url": "https://www.semanticscholar.org/paper/2d69b4fd36ad818fb14fa42de5cd1eb2712a0c6f",
+    "title": "Leveraging Sparse Autoencoders to Reveal Interpretable Features in Geophysical Models",
+    "year": 2025,
+    "citationCount": 2,
+    "openAccessPdf": {
+      "url": "",
+      "status": null,
+      "license": null,
+      "disclaimer": "Notice: Paper or abstract available at https://api.unpaywall.org/v2/10.1029/2025jh000769?email=<INSERT_YOUR_EMAIL> or https://doi.org/10.1029/2025jh000769, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "2329649257",
+        "name": "Fraser King"
+      },
+      {
+        "authorId": "2273158645",
+        "name": "C. Pettersen"
+      },
+      {
+        "authorId": "2329648903",
+        "name": "D. Posselt"
+      },
+      {
+        "authorId": "2303021504",
+        "name": "S. Ringerud"
+      },
+      {
+        "authorId": "2110339196",
+        "name": "Yan Xie"
+      }
+    ],
+    "abstract": "Machine learning is an increasingly popular tool in the geosciences, offering new approaches to numerical weather prediction and complex data set analysis. However, as reliance on these techniques grows, pressing questions about model transparency, internal biases, and trust emerge. Although post hoc explainability analyses can provide insights on how neural network (NN) outputs are generated, a robust framework for interpreting internal decision\u2010making remains underdeveloped. We address this challenge by exploring a framework to better understand the inner structure of NNs using sparse autoencoders (SAEs). With simplified multilayer perceptrons (MLPs), we demonstrate that hidden layer neurons often exhibit polysemantic behavior where each feature is mapped to a linear combination of neurons, creating an overcomplete representation. This phenomenon, known as superposition, arises when networks encode more features than available neurons, causing neurons to respond to multiple, seemingly unrelated inputs. By introducing a regularized SAE that learns from the original MLP's activations, we can disentangle these representations resulting in a 33% reduction in the average number of sensitive inputs per neuron. Applied to a precipitation classification model, this framework reveals evidence of monosemantic behavior in which neurons respond to a single meaningful concept tied to specific physical phenomena such as temperature and fall speed thresholds for precipitation phase partitioning. We observe similar monosemantic behavior in SAE activations from a snowfall rate regressor related to particle concentration intensity and vertical radar structures. This framework supports the development of more physically consistent interpretations of hidden neuron activations and improved trust in operational ML models across the geosciences."
+  }
+]

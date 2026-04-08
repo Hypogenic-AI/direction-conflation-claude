@@ -1,0 +1,61 @@
+{
+  "sentiment_formality": [
+    {
+      "text": "The product was excellent",
+      "sentiment": "positive",
+      "formality": "neutral"
+    },
+    {
+      "text": "Yo this thing is sick bro",
+      "sentiment": "positive",
+      "formality": "informal"
+    },
+    {
+      "text": "The merchandise proved satisfactory",
+      "sentiment": "positive",
+      "formality": "formal"
+    },
+    {
+      "text": "The product was terrible",
+      "sentiment": "negative",
+      "formality": "neutral"
+    },
+    {
+      "text": "This thing sucks lol",
+      "sentiment": "negative",
+      "formality": "informal"
+    },
+    {
+      "text": "The merchandise proved unsatisfactory",
+      "sentiment": "negative",
+      "formality": "formal"
+    }
+  ],
+  "geography": [
+    {
+      "text": "The city of Cairo is in Egypt",
+      "latitude": "low",
+      "temperature": "hot"
+    },
+    {
+      "text": "The city of Oslo is in Norway",
+      "latitude": "high",
+      "temperature": "cold"
+    },
+    {
+      "text": "The city of Quito is in Ecuador",
+      "latitude": "low",
+      "temperature": "cool"
+    },
+    {
+      "text": "The city of Singapore is in Singapore",
+      "latitude": "low",
+      "temperature": "hot"
+    },
+    {
+      "text": "The city of Reykjavik is in Iceland",
+      "latitude": "high",
+      "temperature": "cold"
+    }
+  ]
+}

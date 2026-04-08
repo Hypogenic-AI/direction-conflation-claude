@@ -1,0 +1,37 @@
+\section{Introduction}
+\label{sec:intro}
+
+A central tenet of mechanistic interpretability is that directions in a neural network's activation space correspond to human-interpretable concepts \cite{park2023linear}.
+This assumption underlies a broad family of methods: steering vectors add a direction to shift model behavior \cite{turner2023activation}, linear probes project onto a direction to detect a concept \cite{marks2024geometry}, and representation engineering reads and writes concept-specific directions to control model outputs \cite{zou2023representation}.
+If a direction reliably encodes a single concept, these methods work.
+But what if the same direction means different things in different contexts?
+
+The theoretical groundwork for this concern already exists.
+\citet{elhage2022toy} show that neural networks store more features than they have dimensions via \emph{superposition}, packing features into non-orthogonal directions and tolerating mutual interference.
+\citet{engels2025not} demonstrate that some features are inherently multi-dimensional---days of the week form circles in activation space, not lines.
+Both results predict that any single direction should conflate multiple features.
+Yet no prior work has systematically measured whether the same direction produces \emph{qualitatively different} interventional effects across contexts.
+We call this phenomenon \dirconf: a single direction in the residual stream that has different---and potentially opposite---causal effects depending on the input context.
+
+We test for \dirconf using GPT-2 Small and the \geotrust datasets \cite{marks2024geometry}, which provide true/false statements across six semantic domains.
+We extract ``truth'' directions via mean-difference probes and measure their interventional effects across domains.
+Our most striking finding: a truth direction from affirmative geographic statements has correlation $+0.494$ with truth labels on those statements, but $-0.491$ on negated versions of the \emph{same} statements---a near-perfect sign reversal.
+The direction does not encode ``truth'' but rather ``affirmative geographic correctness,'' and a single negation word flips its meaning entirely.
+Cross-domain similarities are near zero ($0.002$--$0.14$), and every top-20 principal component shows conflated sign correlations across datasets.
+
+Our contributions are:
+\begin{itemize}[leftmargin=*,itemsep=0pt,topsep=0pt]
+    \item We provide the first systematic demonstration of \dirconf: the same direction in the residual stream produces opposite-sign interventional effects across semantic contexts (correlation $+0.494$ vs.\ $-0.491$; Cohen's $d = 0.826$, $p < 10^{-6}$).
+    \item We show that truth directions are domain-specific, not universal: directions from different domains have near-zero cosine similarity ($0.002$--$0.14$), while affirmative and negated versions of the same domain are anti-parallel ($-0.940$).
+    \item We demonstrate that \dirconf is pervasive, not pathological: PCA analysis reveals that \emph{every} top-20 principal component exhibits conflated correlations with truth labels across datasets, and layer-wise application of the same direction produces $20\times$ variation in effect magnitude.
+\end{itemize}
+
+These results have direct implications for the reliability of steering vectors, linear probes, and other direction-based interpretability methods.
+A direction that ``adds honesty'' in one context may ``add deception'' in another.
+We discuss how these findings connect to superposition theory and what they mean for building robust interpretability tools.
+
+The rest of this paper is organized as follows.
+\Secref{sec:related} reviews related work on superposition, linear representations, and truth probes.
+\Secref{sec:method} describes our experimental methodology.
+\Secref{sec:results} presents our main findings.
+\Secref{sec:discussion} discusses implications and limitations, and \secref{sec:conclusion} concludes.

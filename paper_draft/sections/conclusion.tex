@@ -1,0 +1,13 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We introduce and empirically demonstrate \dirconf: the phenomenon in which a single direction in the residual stream produces qualitatively different interventional effects depending on the input context.
+Using GPT-2 Small and the Geometry of Truth datasets, we show that a ``truth'' direction extracted from affirmative geographic statements has correlation $+0.494$ with truth on those statements but $-0.491$ on negated versions---a near-perfect sign reversal (Cohen's $d = 0.826$, $p < 10^{-6}$).
+Truth directions from different semantic domains are nearly orthogonal (cosine similarity $0.002$--$0.14$), and PCA analysis reveals that every top-20 principal component exhibits conflated correlations across datasets.
+
+\dirconf is not an edge case.
+It is a direct, measurable consequence of superposition: the limited dimensionality of the residual stream forces directions to encode composites of multiple context-dependent features rather than clean conceptual primitives.
+This finding challenges a core assumption of steering vectors, linear probes, and representation engineering---that a direction has a consistent meaning across contexts.
+
+Future work should test whether conflation decreases in larger models, whether SAE features show less conflation than raw directions, and how to develop robust methods that account for context-dependent direction semantics.
+We also see value in developing formal measures of conflation that quantify how much a direction's interventional meaning varies across contexts, providing practitioners with a diagnostic tool for evaluating the reliability of direction-based interpretability methods before deployment.

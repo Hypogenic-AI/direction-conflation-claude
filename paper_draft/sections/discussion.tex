@@ -1,0 +1,76 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Direction Conflation Is Real and Pervasive}
+
+Our strongest evidence for \dirconf is the \cities--\negcities sign reversal.
+A direction with correlation $+0.494$ on affirmative geographic statements has correlation $-0.491$ on negated versions of the \emph{same} statements.
+This is not a subtle or marginal effect: it is a near-perfect reversal, statistically robust (Cohen's $d = 0.826$, $p < 10^{-6}$), and observable through multiple independent metrics (correlation, probe accuracy, unembedding analysis).
+
+The effect is not limited to this single direction.
+Cross-domain truth directions are nearly orthogonal ($0.002$--$0.14$), showing that the model uses entirely different directions to represent ``truth'' in different semantic contexts.
+PCA analysis confirms that conflation pervades the representation space: every top-20 principal component shows different sign correlations with truth labels across datasets.
+
+\subsection{Why Direction Conflation Occurs}
+
+The residual stream of \gptsmall has $d = 768$ dimensions.
+The model must simultaneously represent geographic knowledge (thousands of city--country pairs), syntactic structure (affirmation vs.\ negation), semantic content (truth, sentiment, topic), and all other features needed for language modeling.
+There are not enough dimensions for each concept to have its own orthogonal direction.
+
+Superposition theory \cite{elhage2022toy} predicts exactly this: features must share directions, and any direction we extract will conflate multiple features.
+The ``truth'' direction is really a direction that happens to correlate with truth in one syntactic frame (affirmative geographic statements) because the features it conflates---geographic correctness and syntactic affirmation---are aligned in that context.
+In a different syntactic frame (negated statements), these same features are misaligned, and the direction anti-correlates with truth.
+
+\subsection{Implications for Interpretability Methods}
+
+\para{Steering vectors.}
+\citet{turner2023activation} and \citet{zou2023representation} demonstrate that steering vectors can control high-level model behaviors.
+Our results show that the same steering vector can have opposite effects in different contexts.
+A vector that ``adds honesty'' on affirmative statements could ``add deception'' on negated statements.
+Practitioners should test steering vectors across diverse contexts before deployment, paying particular attention to syntactic variations that may flip the direction's meaning.
+
+\para{Linear probes.}
+Linear probes \cite{marks2024geometry} that achieve high accuracy on one dataset may not transfer---not because the concept is nonlinearly encoded, but because the direction conflates the concept with context-specific features.
+Our \cities direction achieves $75\%$ accuracy on both \cities and \negcities, but with opposite polarity.
+A probe validated only on \cities would appear to work but would give systematically wrong answers on negated statements.
+
+\para{Sparse autoencoders.}
+SAEs \cite{bricken2023towards, templeton2024scaling, gao2024scaling} attempt to resolve superposition by learning overcomplete dictionaries.
+SAE features may partially disentangle conflated directions, but the fundamental dimensionality constraint remains: the model's internal representations \emph{are} superposed, and any dictionary element is a direction in the same space subject to the same geometry.
+Testing whether SAE features exhibit less conflation than mean-difference directions is an important open question.
+
+\subsection{Connection to Multi-Dimensional Features}
+
+\citet{engels2025not} show that days of the week form circles in activation space because they require two dimensions, not one.
+Any one-dimensional direction through a circle conflates multiple values: a direction separating Monday from Thursday will not cleanly separate Tuesday from Friday.
+
+Our finding generalizes this: ``truth'' in the \geotrust datasets is not one feature but many context-dependent features sharing a limited-dimensional space.
+The day-of-week circle is a clean, low-dimensional special case; direction conflation in truth representations involves many entangled features across a high-dimensional space.
+The circle is not an exception that proves the linear representation rule---it is a special case of a general phenomenon.
+
+\subsection{Limitations}
+
+\para{Single model.}
+We study only \gptsmall (768 dimensions, 117M parameters).
+Larger models have more dimensions, which could reduce conflation by allowing more orthogonal directions.
+However, larger models also represent more concepts, potentially maintaining or increasing the pressure for superposition.
+Scaling experiments on models like Llama 3 or Mistral 7B are needed to resolve this question.
+
+\para{Simple direction extraction.}
+Mean-difference probes are the simplest possible linear method.
+More sophisticated methods---supervised probes with regularization, contrast-consistent search \cite{burns2022discovering}, or SAE feature extraction---might find less-conflated directions.
+However, mean-difference probes are widely used in the literature, and our goal is to show the limitations of standard practice rather than to find the best possible directions.
+
+\para{Limited semantic domains.}
+We test six domains from the \geotrust datasets.
+Other domains (\eg moral judgments, temporal facts, causal claims) might show different conflation patterns.
+The \geotrust datasets are well-suited to our question because they provide controlled true/false labels, but the breadth of the phenomenon across all possible domains remains open.
+
+\para{Indirect behavioral metrics.}
+GPT-2 is not trained to classify truth or falsehood, so the True/False token logit difference is an indirect measure.
+The correlation-based metrics (which do not rely on specific output tokens) are more robust, and the consistency between logit-based and correlation-based results strengthens our conclusions.
+
+\para{Fixed intervention strength.}
+We use $\alpha = 4.0$ for all activation addition experiments.
+Different strengths might reveal nonlinear effects or additional sign changes.
+We leave systematic exploration of the $\alpha$ parameter to future work.

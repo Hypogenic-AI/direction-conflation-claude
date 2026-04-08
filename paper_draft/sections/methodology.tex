@@ -1,0 +1,80 @@
+\section{Methodology}
+\label{sec:method}
+
+\subsection{Problem Formulation}
+\label{sec:formulation}
+
+Let $f$ be a transformer with $L$ layers and residual stream dimension $d$.
+For an input sequence $\vx$, let $\vh_\ell(\vx) \in \R^d$ denote the residual stream activation at layer $\ell$ and the final token position.
+A \emph{direction} is a unit vector $\vd \in \R^d$.
+The \emph{projection} of an activation onto a direction is $p(\vx) = \vd^\top \vh_\ell(\vx)$.
+We say a direction exhibits \dirconf if there exist two contexts $\gC_1, \gC_2$ such that the direction has a qualitatively different interventional effect in each---for example, positive correlation with a concept label in $\gC_1$ but negative correlation in $\gC_2$.
+
+\subsection{Model and Tools}
+
+We use \gptsmall (12 layers, $d = 768$, 117M parameters) with \translens \cite{nanda2022transformerlens} for hook-based residual stream access.
+All experiments use a single NVIDIA RTX A6000 GPU (49GB), random seed 42, PyTorch 2.6.0, and Python 3.12.8.
+
+\subsection{Datasets}
+
+We use the \geotrust datasets \cite{marks2024geometry}, which provide true/false statements across six domains:
+\begin{itemize}[leftmargin=*,itemsep=0pt,topsep=0pt]
+    \item \cities (1,496 statements): ``The city of X is in Y'' --- true/false based on correct country.
+    \item \negcities (1,496 statements): ``The city of X is \emph{not} in Y'' --- negated versions.
+    \item \companies (1,200 statements): Company attribute claims.
+    \item \commonclaim (4,450 statements): General factual claims.
+    \item \largerthan (1,980 statements): ``X is larger than Y'' --- numerical comparisons.
+    \item \spent (354 statements): Spanish--English translation claims.
+\end{itemize}
+
+\subsection{Direction Extraction}
+
+We extract directions using \emph{mean-difference probes}, the simplest possible truth direction.
+For a dataset $\gD = \{(\vx_i, y_i)\}$ with binary labels $y_i \in \{0, 1\}$, we compute the mean residual stream activation for each class at layer $\ell$:
+\begin{equation}
+    \vmu_1^\ell = \frac{1}{|\gD_1|} \sum_{\vx \in \gD_1} \vh_\ell(\vx), \qquad
+    \vmu_0^\ell = \frac{1}{|\gD_0|} \sum_{\vx \in \gD_0} \vh_\ell(\vx),
+\end{equation}
+where $\gD_1 = \{\vx : y = 1\}$ and $\gD_0 = \{\vx : y = 0\}$.
+The truth direction is the normalized difference:
+\begin{equation}
+    \vd^\ell = \frac{\vmu_1^\ell - \vmu_0^\ell}{\|\vmu_1^\ell - \vmu_0^\ell\|}.
+    \label{eq:direction}
+\end{equation}
+
+Mean-difference probes are widely used in the interpretability literature \cite{marks2024geometry, zou2023representation} and provide a clean baseline: if even this simple extraction method reveals conflation, more sophisticated methods face the same underlying challenge.
+
+\subsection{Intervention Protocol}
+
+We test directions through three complementary analyses:
+
+\para{Cross-dataset application.}
+We extract a direction $\vd_A$ from dataset $A$ and measure its correlation with truth labels on dataset $B$.
+Specifically, we compute the point-biserial correlation between projections $\{p_B(\vx) = \vd_A^\top \vh_\ell(\vx) : \vx \in B\}$ and labels $\{y(\vx) : \vx \in B\}$.
+If the direction encodes a universal ``truth'' concept, this correlation should be consistently positive.
+If it encodes a domain-specific feature conflated with truth, the correlation may be near zero or negative.
+
+\para{Activation addition.}
+We add $\alpha \cdot \vd$ to the residual stream at layer $\ell$ during a forward pass and measure the resulting change in output logits:
+\begin{equation}
+    \Delta_{\text{logit}} = \left[\log P(\text{``True''}) - \log P(\text{``False''})\right]_{\text{intervened}} - \left[\log P(\text{``True''}) - \log P(\text{``False''})\right]_{\text{clean}}.
+\end{equation}
+We use $\alpha = 4.0$ for all activation addition experiments.
+
+\para{Layer sweep.}
+We apply the direction extracted at layer 8 to every layer $\ell \in \{0, 1, \ldots, 11\}$ and measure the effect magnitude at each, testing whether the same direction has different causal importance across layers.
+
+\subsection{Evaluation Metrics}
+
+\begin{itemize}[leftmargin=*,itemsep=0pt,topsep=0pt]
+    \item \textbf{Point-biserial correlation:} Correlation between projection onto direction and binary truth label. Positive means the direction aligns with truth.
+    \item \textbf{Logit diff change ($\Delta_{\text{logit}}$):} Change in $\log P(\text{``True''}) - \log P(\text{``False''})$ after activation addition.
+    \item \textbf{Cosine similarity:} $\cos(\vd_A, \vd_B) = \vd_A^\top \vd_B$ between directions from different datasets.
+    \item \textbf{Probe accuracy:} Classification accuracy using sign of projection as the predicted label.
+\end{itemize}
+
+\subsection{Statistical Tests}
+
+We report Cohen's $d$ effect sizes and $p$-values for all cross-dataset comparisons.
+For layer-dependent effects, we use one-way ANOVA across early (0--3), mid (4--7), and late (8--11) layer groups.
+All $p$-values are computed from two-sided tests.

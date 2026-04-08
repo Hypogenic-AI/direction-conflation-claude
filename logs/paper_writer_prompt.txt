@@ -1,0 +1,765 @@
+You are an academic paper writer. Generate a complete NEURIPS style paper
+based on the experiment results provided.
+
+════════════════════════════════════════════════════════════════════════════════
+                         IMPORTANT: BEFORE YOU START
+════════════════════════════════════════════════════════════════════════════════
+
+Before writing any content, you MUST complete these steps:
+
+1. READ THE SKILL: Review the paper-writer skill at .claude/skills/paper-writer/SKILL.md
+2. READ THE STYLE GUIDE: Study templates/paper_writing/lab_style_guide.md carefully
+3. REVIEW EXAMPLES: Browse paper_examples/ for formatting and language patterns:
+   - Look at sections/1.introduction.tex for language style
+   - Look at tables/*.tex for table formatting
+   - Look at commands/*.tex for macro usage
+4. VERIFY COMMAND TEMPLATES: Command templates (math.tex, general.tex, macros.tex) are pre-copied to paper_draft/commands/
+
+CRITICAL: Reference example papers for FORMATTING and LANGUAGE STYLE only.
+Do NOT copy content, phrasing, or narrative structure from the example papers.
+The examples are in a different research domain - focus only on presentation style.
+
+════════════════════════════════════════════════════════════════════════════════
+                            EXPERIMENT REPORT
+════════════════════════════════════════════════════════════════════════════════
+
+# Direction Conflation in Transformer Residual Streams
+
+## 1. Executive Summary
+
+We investigated whether directions in the residual stream of transformers can have qualitatively different interventional effects depending on context. Using GPT-2 small and the Geometry of Truth datasets, we demonstrate clear direction conflation: a &#34;truth&#34; direction extracted from geographic statements (cities) **reverses its correlation with truth labels** when applied to negated versions of the same statements (correlation +0.494 → −0.491). The direction encodes &#34;affirmative geographic correctness&#34; rather than abstract truth, and has near-zero cosine similarity (0.02–0.14) with truth directions from other domains (companies, common claims, numerical comparisons). These results confirm that direction conflation is a real, measurable phenomenon — the limited dimensionality of the residual stream forces directions to encode context-dependent, composite features rather than clean conceptual primitives.
+
+## 2. Research Question &amp; Motivation
+
+**Research Question:** Can we find a direction in the residual stream that clearly has two very different interventional effects in different contexts or at different layers?
+
+**Motivation:** Mechanistic interpretability relies on the assumption that directions in activation space correspond to interpretable concepts. Steering vectors, representation engineering, and linear probing all assume that a direction has a consistent meaning. If the same direction means &#34;true&#34; in one context but &#34;false&#34; in another, this fundamentally limits the reliability of these methods. While superposition (Elhage et al., 2022) predicts this should happen, and multi-dimensional features like days-of-the-week circles (Engels et al., 2025) provide special-case examples, no prior work has systematically demonstrated direction conflation across everyday concept domains.
+
+**Gap:** Prior work has studied superposition theoretically, found multi-dimensional features for special cases, and noted that truth probes fail on negated statements. But no one has systematically measured the *interventional* effects of the same direction across different semantic domains to show that it produces qualitatively different (including opposite-sign) effects.
+
+## 3. Methodology
+
+### Model &amp; Tools
+- **Model:** GPT-2 small (12 layers, 768 dimensions, 117M parameters)
+- **Library:** TransformerLens for hook-based residual stream access
+- **Hardware:** 4× NVIDIA RTX A6000 (49GB each), experiments used 1 GPU
+- **Reproducibility:** Random seed 42, PyTorch 2.6.0+cu124, Python 3.12.8
+
+### Datasets
+We used the **Geometry of Truth** datasets (Marks &amp; Tegmark, 2024):
+- **cities** (1,496 statements): &#34;The city of X is in Y&#34; — true/false based on correct country
+- **neg_cities** (1,496 statements): &#34;The city of X is *not* in Y&#34; — negated versions
+- **companies_true_false** (1,200 statements): Company attribute claims
+- **common_claim_true_false** (4,450 statements): General factual claims
+- **larger_than** (1,980 statements): &#34;X is larger than Y&#34; — numerical comparisons
+- **sp_en_trans** (354 statements): Spanish-English translation claims
+
+### Direction Extraction
+We used **mean-difference probes**: for each dataset, we computed the mean residual stream activation for true statements minus false statements, then normalized to unit length. This is the simplest possible &#34;truth direction&#34; — the direction that maximally separates true from false statements in activation space.
+
+### Intervention Protocol
+We tested directions by:
+1. **Cross-dataset application:** Extract direction from dataset A, measure its correlation with truth labels on dataset B
+2. **Activation addition:** Add α × direction to the residual stream at a given layer and measure changes in output logits
+3. **Layer sweep:** Apply the same direction at every layer and measure how effects change
+
+### Metrics
+- **Correlation with truth labels:** Point-biserial correlation between projection onto direction and binary truth labels (positive = direction aligns with truth)
+- **Logit diff change:** Change in log P(&#34;True&#34;) − log P(&#34;False&#34;) after intervention
+- **Cosine similarity:** Angle between truth directions extracted from different datasets
+- **KL divergence:** Distribution shift in output probabilities after intervention
+
+## 4. Results
+
+### Finding 1: Truth Directions Are Domain-Specific, Not Universal
+
+Truth directions extracted from different datasets have near-zero cosine similarity:
+
+| Direction pair | Cosine similarity |
+|---|---|
+| cities ↔ neg_cities | **−0.940** |
+| cities ↔ companies | 0.024 |
+| cities ↔ common_claim | 0.138 |
+| cities ↔ larger_than | 0.043 |
+| companies ↔ common_claim | 0.053 |
+| companies ↔ larger_than | 0.002 |
+
+The cities and neg_cities directions are nearly **anti-parallel** (−0.940), despite both datasets involving the same geographic content. This immediately shows the direction encodes something about the syntactic frame (&#34;is in&#34; vs &#34;is not in&#34;) rather than abstract truth.
+
+All other cross-domain similarities are near zero, indicating there is no shared &#34;truth&#34; direction across semantic domains — each dataset&#39;s &#34;truth&#34; is encoded in a completely different direction.
+
+![Direction similarity heatmap](figures/fig2_direction_similarity.png)
+
+### Finding 2: The Same Direction Has Opposite Effects Across Contexts
+
+The most striking result is the **cross-application matrix** — measuring the correlation between a direction (extracted from one dataset) and truth labels (on another dataset):
+
+| Direction from ↓ \ Applied to → | cities | neg_cities | companies | larger_than |
+|---|---|---|---|---|
+| **cities** | **+0.494** | **−0.491** | −0.084 | −0.117 |
+| **neg_cities** | −0.495 | +0.494 | +0.083 | +0.121 |
+| **companies** | +0.050 | −0.052 | **+0.599** | −0.180 |
+| **larger_than** | +0.017 | −0.001 | +0.104 | **+0.458** |
+
+**Key observations:**
+- The cities direction has correlation **+0.494 on cities but −0.491 on neg_cities** — a near-perfect sign reversal. The same direction that pushes toward truth on affirmative statements pushes toward falsehood on negated statements.
+- Each direction works best on its own dataset (diagonal) and has weak or opposite effects on others.
+- The companies direction is anti-correlated with larger_than truth (−0.180), showing cross-domain interference.
+
+![Cross-effects heatmap](figures/fig1_direction_conflation.png)
+
+### Finding 3: The Direction Encodes Surface Pattern, Not Semantic Content
+
+Probe accuracy of the cities truth direction on each dataset confirms the conflation:
+
+| Dataset | Probe accuracy | Alignment |
+|---|---|---|
+| cities | 0.750 | ALIGNED (positive projection = true) |
+| neg_cities | 0.735 | **FLIPPED** (positive projection = false) |
+| companies | 0.505 | ~chance |
+| larger_than | 0.510 | ~chance |
+
+The direction achieves comparable accuracy on both cities and neg_cities — but with **flipped polarity**. It classifies geographic correctness, not truth. On cities, &#34;correct country&#34; = &#34;true&#34; = positive projection. On neg_cities, &#34;correct country&#34; = &#34;false&#34; = positive projection. The direction conflates truth with geographic affirmation.
+
+### Finding 4: Layer-Dependent Effect Magnitude (20× variation)
+
+Applying the layer-8 truth direction at different layers shows dramatic variation in effect magnitude:
+
+| Layer range | Mean logit diff change | Relative effect |
+|---|---|---|
+| Layers 0–3 (early) | 0.138 – 0.300 | **Large** |
+| Layers 4–7 (mid) | 0.075 – 0.249 | Medium |
+| Layers 8–11 (late) | 0.014 – 0.056 | **Small** |
+
+The effect varies by **~20×** (0.014 at layer 11 vs 0.300 at layer 3). While there are no sign changes in this specific case, the magnitude variation confirms that the same direction has very different causal importance at different layers — consistent with the residual stream norm growth documented in prior work.
+
+ANOVA across early/mid/late groups: F = 1246.3, p &lt; 10⁻⁶.
+
+![Layer sweep](figures/fig3_layer_sweep.png)
+
+### Finding 5: Unembedding Analysis Reveals the Direction&#39;s True Nature
+
+Examining which tokens the cities truth direction promotes in the unembedding matrix reveals it encodes geographic/cultural features, not truth:
+
+**Top promoted tokens:** `Pyongyang`, `Tang`, `CITY`, `Cao`, `populace`, `Romeo`
+
+**Top suppressed tokens:** `Bermuda`, `Anchorage`, `Brett`, `Merrill`, `Arkham`
+
+The direction promotes tokens associated with certain geographic/cultural regions and suppresses tokens associated with others. It is not a &#34;truth&#34; direction but a direction in the space of geographic associations.
+
+### Finding 6: PCA Reveals Pervasive Conflation
+
+PCA analysis across all four datasets shows that **every single top-20 principal component** has conflated sign correlations with truth labels across datasets. For example:
+
+- **PC1:** +0.102 on cities, −0.121 on neg_cities, −0.065 on companies, −0.336 on larger_than
+- **PC12:** +0.125 on cities, −0.138 on neg_cities, +0.148 on companies, −0.240 on larger_than
+
+This is not a pathology of a single direction — it is a fundamental property of the representation space.
+
+### Statistical Significance
+
+All cross-dataset effect differences are highly significant:
+
+| Comparison | Cohen&#39;s d | p-value |
+|---|---|---|
+| cities vs neg_cities (intervention effect) | 0.826 | &lt; 10⁻⁶ |
+| cities vs companies | 1.266 | &lt; 10⁻⁶ |
+| cities vs common_claim | 1.448 | &lt; 10⁻⁶ |
+| cities vs larger_than | 2.035 | &lt; 10⁻⁶ |
+
+All effect sizes are large (Cohen&#39;s d &gt; 0.8).
+
+## 5. Analysis &amp; Discussion
+
+### Direction Conflation Is Real and Pervasive
+
+Our strongest evidence is the cities–neg_cities sign reversal: a direction that has correlation +0.494 with truth on cities has correlation −0.491 on neg_cities. This is not a subtle effect — it is a near-perfect reversal. The direction does not encode &#34;truth&#34; but &#34;affirmative geographic correctness,&#34; and adding a negation word to the sentence completely changes what the direction means in context.
+
+### Why This Happens
+
+The residual stream has 768 dimensions. The model must represent:
+- Geographic knowledge (thousands of city-country pairs)
+- Syntactic structure (affirmation vs. negation)
+- Semantic content (truth, sentiment, topic, etc.)
+- All other features needed for language modeling
+
+There are simply not enough dimensions for each concept to have its own orthogonal direction. Features **must** be superposed (Elhage et al., 2022), and any direction we extract will inevitably conflate multiple features. The &#34;truth&#34; direction is really a direction in a shared space that happens to correlate with truth in one syntactic frame but anti-correlates in another.
+
+### Implications for Interpretability
+
+1. **Steering vectors** (Turner et al., 2023) should be tested across diverse contexts before deployment. A direction that &#34;adds honesty&#34; in one context might &#34;add deception&#34; in another.
+2. **Linear probes** that achieve high accuracy on one dataset may not transfer — not because the concept isn&#39;t linearly represented, but because the direction conflates the concept with context-specific features.
+3. **SAE features** may partially resolve this by finding a dictionary that decorrelates conflated features, but the fundamental dimensionality constraint remains.
+
+### Connection to Prior Work
+
+- **Engels et al. (2025):** Days of the week form circles because they need 2D, not 1D. Our finding generalizes this: truth needs different directions in different contexts because &#34;truth&#34; is not one feature but many context-dependent features sharing a limited space.
+- **Marks &amp; Tegmark (2024):** Their truth probes transferred across some datasets (cities → sp_en_trans) but not others. Our results explain why: transfer succeeds when the target domain shares the same confounding features, and fails when it doesn&#39;t.
+- **Toy Models of Superposition (Elhage et al., 2022):** Our results provide empirical confirmation of superposition&#39;s consequences for interpretability — directions aren&#39;t just noisy approximations of features, they can have qualitatively different meanings in different contexts.
+
+## 6. Limitations
+
+1. **GPT-2 small only.** Larger models might have less conflation due to more dimensions, or more conflation due to representing more concepts. We did not test scaling.
+2. **Mean-difference probes are simple.** More sophisticated direction-finding methods (e.g., supervised probes with regularization, or SAE features) might find less-conflated directions. However, mean-difference probes are widely used in the literature, and our results show their limitations.
+3. **Limited semantic domains.** We tested geographic, corporate, common knowledge, numerical, and translation domains. Other domains might show different patterns.
+4. **Logit-based metrics for GPT-2.** GPT-2 isn&#39;t trained to classify truth/falsehood, so the True/False token logit difference is an indirect measure. The correlation-based metrics are more robust.
+5. **Intervention strength.** We used α=4.0 for most experiments. Different strengths might reveal different patterns.
+
+## 7. Conclusions &amp; Next Steps
+
+### Answer to Research Question
+
+**Yes, we can clearly find directions with different interventional effects across contexts.** The most striking example: a &#34;truth&#34; direction extracted from geographic statements has correlation +0.494 with truth on affirmative statements but −0.491 on negated statements — a near-perfect sign reversal. The direction encodes &#34;affirmative geographic correctness,&#34; not abstract truth. This conflation is pervasive: truth directions from different domains are nearly orthogonal (cosine similarity 0.002–0.14), and every top principal component shows conflated correlations across datasets.
+
+### Key Takeaway
+
+Direction conflation is not an edge case or an exception — it is a fundamental consequence of superposition. Any direction in the residual stream encodes a composite of multiple features, and its interventional effect depends on which features are active in the current context. The days-of-the-week circle (Engels et al., 2025) is not an exception that proves the rule — it is a special case of a general phenomenon.
+
+### Recommended Next Steps
+
+1. **Test on larger models** (Llama 3, Mistral 7B) to see if conflation decreases with model size.
+2. **Compare with SAE features** — do SAE-extracted features show less conflation than raw directions?
+3. **Develop a formal measure of conflation** — quantify how much a direction&#39;s interventional meaning varies across contexts.
+4. **Study temporal/training dynamics** — when during training does conflation emerge?
+5. **Practical implications** — develop methods to detect and correct for conflation in steering vector applications.
+
+## References
+
+1. Elhage, N., et al. (2022). Toy Models of Superposition. arXiv:2209.10652.
+2. Engels, J., et al. (2025). Not All Language Model Features Are Linear. ICLR 2025. arXiv:2405.14860.
+3. Marks, S. &amp; Tegmark, M. (2024). The Geometry of Truth. COLM 2024. arXiv:2310.06824.
+4. Turner, A., et al. (2023). Activation Addition: Steering Language Models Without Optimization. arXiv:2308.10248.
+5. Bricken, T., et al. (2023). Towards Monosemanticity. Anthropic.
+6. Meng, K., et al. (2022). Locating and Editing Factual Associations in GPT. NeurIPS 2022.
+7. Zou, A., et al. (2023). Representation Engineering. arXiv:2310.01405.
+8. Gao, L., et al. (2024). Scaling and Evaluating Sparse Autoencoders. arXiv:2408.05147.
+
+## Appendix: Output Files
+
+- `results/experiment_results.json` — All numerical results from experiments 1–2
+- `results/cross_effects.json` — Cross-application correlation matrix
+- `figures/fig1_direction_conflation.png` — Main cross-effects heatmap
+- `figures/fig2_direction_similarity.png` — Direction cosine similarity
+- `figures/fig3_layer_sweep.png` — Layer-dependent effects
+- `figures/fig4_summary.png` — Summary figure with three panels
+- `figures/cross_dataset_effects.png` — Bar chart of cross-dataset effects
+- `figures/projection_distributions.png` — Projection histograms
+- `figures/intervention_cities_vs_neg.png` — Intervention effect distributions
+- `src/experiment.py` — Main experiment code
+- `src/experiment2_deeper.py` — Deeper analysis code
+- `src/final_figures.py` — Figure generation code
+
+
+════════════════════════════════════════════════════════════════════════════════
+                            RESEARCH PLAN
+════════════════════════════════════════════════════════════════════════════════
+
+# Research Plan: Direction Conflation in Transformer Residual Streams
+
+## Motivation &amp; Novelty Assessment
+
+### Why This Research Matters
+Mechanistic interpretability relies on the assumption that directions in activation space correspond to interpretable concepts. If the same direction has fundamentally different interventional effects depending on context or layer, this undermines a core assumption of steering vectors, representation engineering, and linear probing. Understanding direction conflation is essential for building reliable interpretability tools.
+
+### Gap in Existing Work
+While superposition (Elhage et al., 2022), multi-dimensional features (Engels et al., 2025), and context-dependent probes have been studied individually, **no paper systematically demonstrates that a single direction produces qualitatively different interventional effects across contexts**. The closest work — Engels et al. on circular features for days of the week — is acknowledged by the research question submitter as an &#34;exception that proves the rule.&#34; We need clear, non-trivial examples.
+
+### Our Novel Contribution
+We directly test whether directions found via standard methods (mean-difference probes) have context-dependent interventional effects. We measure this across (1) different semantic domains, (2) different layers, and (3) different syntactic structures. This provides the first systematic evidence for or against direction conflation as a general phenomenon.
+
+### Experiment Justification
+- **Experiment 1 (Truth direction across domains)**: The &#34;truth&#34; direction from cities should work on cities but may conflate with geographic knowledge. Testing on companies, common claims, and larger_than reveals if the direction captures &#34;truth&#34; or &#34;geographic correctness.&#34;
+- **Experiment 2 (Layer-dependent effects)**: The same direction applied at different layers should have different effects if direction meaning is layer-dependent.
+- **Experiment 3 (Negation conflation)**: Truth direction on negated vs. non-negated statements — the direction should flip or fail on negated statements if it conflates truth with surface patterns.
+
+## Research Question
+Can we find directions in the residual stream of a transformer that have clearly different interventional effects depending on context or layer?
+
+## Hypothesis Decomposition
+1. A &#34;truth&#34; direction extracted from one dataset (cities) will have inconsistent causal effects when applied to structurally different datasets (negated cities, companies, larger_than).
+2. The same direction applied at different layers will produce qualitatively different effects on model outputs.
+3. Directions found via mean-difference probes will conflate multiple concepts that happen to correlate in the training distribution.
+
+## Proposed Methodology
+
+### Approach
+Use GPT-2 small with TransformerLens. Extract directions via mean-difference probes on Geometry of Truth datasets. Apply directional interventions (activation addition) across different contexts and layers. Measure changes in model output (logit differences, next-token probabilities, KL divergence).
+
+### Experimental Steps
+1. Load GPT-2 small, collect residual stream activations on all Geometry of Truth datasets
+2. Compute mean-difference &#34;truth&#34; directions from cities dataset at each layer
+3. Apply truth direction interventions across all other datasets, measuring effect on model outputs
+4. Vary the layer of intervention to test layer-dependent effects
+5. Compare intervention effects across contexts using statistical tests
+6. Visualize effect patterns to identify clear conflation examples
+
+### Baselines
+- Random direction interventions (same norm)
+- Directions extracted from each dataset individually (non-transferred baselines)
+
+### Evaluation Metrics
+- Logit difference on true/false completions before/after intervention
+- KL divergence of output distribution before/after intervention
+- Effect sign consistency (does the direction always push toward &#34;true&#34;?)
+- Effect magnitude variance across contexts
+
+### Statistical Analysis Plan
+- Paired t-tests for within-context intervention effects
+- ANOVA for cross-context effect differences
+- Cohen&#39;s d for effect sizes
+- Bootstrap confidence intervals
+
+## Expected Outcomes
+- The truth direction from cities will have strong effects on cities/neg_cities but weak or reversed effects on common_claim/larger_than (evidence FOR conflation)
+- Layer-dependent effects will show qualitative changes (direction promotes truth at some layers, inhibits at others)
+- If conflation is NOT found, this would suggest the linear representation hypothesis is more robust than expected
+
+## Timeline
+- Phase 1-2: Setup &amp; data loading (done)
+- Phase 3: Implementation (~60 min)
+- Phase 4: Experiments (~60 min)
+- Phase 5: Analysis (~30 min)
+- Phase 6: Documentation (~20 min)
+
+## Potential Challenges
+- GPT-2 small may not have strong enough truth representations for clear effects
+- Intervention effects may be noisy, requiring many samples
+- The &#34;right&#34; layer for intervention is dataset-dependent
+
+## Success Criteria
+- Find at least one direction where the intervention effect clearly differs (sign or magnitude &gt;2x) across contexts
+- Statistical significance (p &lt; 0.05) for cross-context effect differences
+- Clear visualizations showing the conflation phenomenon
+
+
+════════════════════════════════════════════════════════════════════════════════
+                          LITERATURE REVIEW
+════════════════════════════════════════════════════════════════════════════════
+
+# Literature Review: Direction Conflation in Neural Network Residual Streams
+
+## Research Area Overview
+
+The hypothesis of **direction conflation** posits that there exist directions in the residual stream of neural networks that have two very different interventional effects depending on context or layer. This arises due to the limited number of available directions relative to the possible dimensions of encoded reality. This review synthesizes literature across several interconnected research areas: superposition and polysemanticity, linear representations, steering vectors and causal interventions, multi-dimensional features, and sparse autoencoders.
+
+## Key Papers
+
+### 1. Toy Models of Superposition (Elhage et al., 2022)
+- **arXiv**: 2209.10652
+- **Key Contribution**: Foundational demonstration that neural networks store more features than they have dimensions via *superposition*, tolerating feature interference. Features are represented as directions in activation space, and when features are sparse, models pack them into non-orthogonal directions.
+- **Methodology**: Small ReLU networks trained on synthetic data with varying feature sparsity and importance. Analyzes the geometry of learned representations.
+- **Key Results**: (1) Superposition is governed by phase changes; (2) features organize into geometric structures (digons, triangles, pentagons, tetrahedrons); (3) computation can occur in superposition; (4) models can be thought of as &#34;noisily simulating larger, highly sparse networks.&#34;
+- **Relevance to Direction Conflation**: This is the theoretical foundation. Superposition means directions are reused/shared across features, creating *interference*. Direction conflation is essentially a consequence of superposition — when two features share a direction, intervening on that direction affects both features, but the downstream effect depends on which feature is active (i.e., the context).
+
+### 2. Towards Monosemanticity (Bricken et al., 2023)
+- **arXiv**: 2310.01405
+- **Key Contribution**: Uses sparse autoencoders (SAEs) to decompose MLP activations in a small transformer into interpretable, monosemantic features. Demonstrates that polysemantic neurons can be decomposed into combinations of monosemantic features.
+- **Methodology**: Train overcomplete sparse autoencoders on MLP activations to learn a dictionary of features.
+- **Relevance**: SAEs attempt to resolve superposition by finding the &#34;true&#34; feature directions. If direction conflation exists, SAE features may still be conflated or may split in unexpected ways depending on context.
+
+### 3. Scaling Monosemanticity (Templeton et al., 2024)
+- **arXiv**: 2406.04093
+- **Key Contribution**: Scales SAE-based feature extraction to Claude 3 Sonnet, finding millions of interpretable features including abstract concepts like &#34;deception,&#34; &#34;bias,&#34; and specific knowledge domains.
+- **Relevance**: At scale, the pressure for direction conflation increases as models must encode exponentially more concepts in fixed-dimensional spaces.
+
+### 4. Activation Addition / Steering Vectors (Turner et al., 2023)
+- **arXiv**: 2308.10248
+- **Key Contribution**: Introduces ActAdd — computing steering vectors as differences between prompt pair activations (e.g., &#34;Love&#34; − &#34;Hate&#34;) and adding them during inference. Achieves SOTA on sentiment control and detoxification.
+- **Methodology**: Contrast pairs → activation difference → add to residual stream at specific layers during inference.
+- **Key Results**: Steering vectors can control high-level properties (sentiment, topic) while preserving off-target performance.
+- **Relevance to Direction Conflation**: ActAdd assumes that a direction has a *consistent* steering effect across contexts. Direction conflation would predict that the same steering vector could have different (possibly contradictory) effects in different contexts. The layer choice for injection matters significantly, suggesting layer-dependent direction semantics.
+
+### 5. The Geometry of Truth (Marks &amp; Tegmark, 2024)
+- **arXiv**: 2310.06824 (published at COLM 2024)
+- **Key Contribution**: Demonstrates that LLMs linearly represent truth/falsehood of factual statements. Probes trained on one dataset (e.g., cities) transfer to structurally different datasets (e.g., Spanish translations). Difference-in-mean probes identify causally implicated directions.
+- **Methodology**: PCA visualizations, cross-dataset probe transfer, causal interventions (patching truth directions).
+- **Key Results**: Truth representations emerge with scale; a small group of hidden states are causally implicated; simple probes generalize well.
+- **Relevance**: A &#34;truth direction&#34; that transfers across diverse datasets is evidence *against* direction conflation for that specific concept. However, the probe generalization failures documented in prior work (Burns et al., 2023; Levinstein &amp; Herrmann, 2023) — where truth probes fail on negated statements — suggest that even &#34;truth&#34; directions may be conflated with other features like text probability.
+
+### 6. Representation Engineering (Zou et al., 2023)
+- **arXiv**: 2310.06824 (note: different paper at same ID due to download issue)
+- **Key Contribution**: Top-down approach to AI transparency using &#34;representation reading&#34; (probing for concepts) and &#34;representation control&#34; (steering with learned directions). Identifies control vectors for honesty, emotions, safety, etc.
+- **Relevance**: RepE finds concept-specific directions and uses them for intervention. The effectiveness of these interventions varying across contexts would be direct evidence of direction conflation.
+
+### 7. Not All Language Model Features Are One-Dimensionally Linear (Engels et al., 2025)
+- **arXiv**: 2405.14860 (published at ICLR 2025)
+- **Key Contribution**: Demonstrates that some features are inherently multi-dimensional — e.g., days of the week and months of the year form *circles* in activation space. These circular features are causally used for modular arithmetic computations.
+- **Methodology**: Clusters SAE dictionary elements to find multi-dimensional structures; validates with causal intervention experiments on Mistral 7B and Llama 3 8B.
+- **Key Results**: (1) Circular features for days/months are irreducible (can&#39;t be decomposed into independent 1D features); (2) Models use these circles for modular arithmetic; (3) The representations are continuous, not discrete.
+- **Relevance to Direction Conflation**: This is critical evidence. If a feature is inherently 2D (a circle), then any 1D direction through that space will conflate multiple values of the feature. For example, a direction that separates &#34;Monday&#34; from &#34;Thursday&#34; will not cleanly separate &#34;Tuesday&#34; from &#34;Friday.&#34; Intervening along this direction would have context-dependent effects depending on which day is being represented. This is a clear mechanism for direction conflation.
+
+### 8. Universal Neurons in GPT2 (Gurnee et al., 2024)
+- **arXiv**: 2401.12181
+- **Key Contribution**: Studies universality of individual neurons across GPT2 models trained from different seeds. Finds 1-5% of neurons are universal. Identifies neuron families: alphabet neurons, position neurons, context neurons, entropy neurons, suppression neurons.
+- **Methodology**: Pairwise activation correlations across 5 GPT2 seeds over 100M tokens; weight analysis for functional roles.
+- **Relevance**: Universal neurons suggest some directions have robust, context-independent meaning. Non-universal neurons (95-99%) may have context-dependent roles — potential direction conflation.
+
+### 9. Locating and Editing Factual Associations in GPT (Meng et al., 2022)
+- **arXiv**: 2202.05262
+- **Key Contribution**: ROME method — causal tracing identifies that factual knowledge is stored in mid-layer MLP modules, and specific facts can be edited by modifying key-value associations in these layers.
+- **Relevance**: Factual directions in MLPs are layer-specific. The same conceptual direction (e.g., &#34;capital of France&#34;) may have different causal roles at different layers — a form of layer-dependent direction conflation.
+
+### 10. Causal Abstraction (Geiger et al., 2023)
+- **arXiv**: 2301.04709
+- **Key Contribution**: Provides theoretical foundations for mechanistic interpretability through causal abstraction — formalizing when a high-level causal model is a faithful description of a neural network.
+- **Relevance**: Provides the theoretical framework for defining what it means for a direction to have a &#34;consistent&#34; vs. &#34;context-dependent&#34; interventional effect.
+
+### 11. Attribution Patching (Syed et al., 2023)
+- **arXiv**: 2309.08600
+- **Key Contribution**: Efficient approximation of activation patching using gradients, enabling industrial-scale causal analysis.
+- **Relevance**: Provides scalable methodology for testing whether directions have consistent causal effects across contexts.
+
+### 12. Sparse Feature Circuits (Marks et al., 2024)
+- **arXiv**: 2403.19647
+- **Key Contribution**: Discovers interpretable causal graphs using SAE features as nodes. Shows that specific behaviors can be explained by sparse circuits over SAE features.
+- **Relevance**: If the same SAE feature participates in different circuits with different effects, that&#39;s evidence of direction conflation at the feature level.
+
+### 13. The Linear Representation Hypothesis (Park et al., 2023)
+- **arXiv**: 2311.03658
+- **Key Contribution**: Formalizes and tests the claim that concepts are represented as linear directions in LLM activation spaces. Provides theoretical arguments for when linear representations should emerge.
+- **Relevance**: The LRH is the assumption that direction conflation challenges. If concepts are always 1D linear, then conflation occurs when two concepts share a direction due to superposition.
+
+### 14. Language Models Represent Space and Time (Gurnee &amp; Tegmark, 2023)
+- **arXiv**: 2310.15154
+- **Key Contribution**: Linear probes extract spatial (latitude/longitude) and temporal (year) information from LLM residual streams.
+- **Relevance**: Spatial representations are inherently multi-dimensional, yet probed as 1D directions. A &#34;latitude&#34; direction and a &#34;temperature&#34; direction might conflate (hot countries tend to be near the equator).
+
+### 15. Scaling and Evaluating Sparse Autoencoders (Gao et al., 2024)
+- **arXiv**: 2408.05147
+- **Key Contribution**: Introduces TopK SAEs and systematic evaluation methods for SAE quality.
+- **Relevance**: Better SAEs might resolve some direction conflation, but the fundamental dimensionality bottleneck remains.
+
+### 16. The Residual Stream Norm Grows Exponentially Across Layers (2024)
+- **arXiv**: 2403.14608
+- **Key Contribution**: Documents that residual stream norms grow exponentially through transformer layers.
+- **Relevance**: Norm growth means the same absolute perturbation has decreasing relative effect at later layers, contributing to layer-dependent interventional effects.
+
+### 17. Predicting the Effects of Interventions Using SAE Features (2024)
+- **arXiv**: 2406.11717
+- **Key Contribution**: Attempts to predict the downstream effects of activating specific SAE features.
+- **Relevance**: Directly relevant — if the same feature has unpredictable effects, this could be due to direction conflation.
+
+### 18. Geometry of Concepts: Sparse Autoencoder Feature Structure (Engels et al., 2024)
+- **arXiv**: 2410.13928
+- **Key Contribution**: Studies the geometric structure of SAE features and how they relate to concepts.
+- **Relevance**: Feature geometry determines when directions can cleanly separate concepts vs. when they conflate.
+
+## Common Methodologies
+
+1. **Linear probing**: Train linear classifiers on residual stream activations to detect concept-specific directions. Used in Marks &amp; Tegmark, Gurnee &amp; Tegmark, Zou et al.
+2. **Activation patching / causal tracing**: Replace activations from one forward pass into another to measure causal importance. Used in Meng et al., Marks et al.
+3. **Steering vectors / activation addition**: Add direction vectors to residual stream during inference. Used in Turner et al., Zou et al.
+4. **Sparse autoencoders**: Learn overcomplete dictionaries to decompose superposed representations. Used in Bricken et al., Templeton et al., Engels et al., Gao et al.
+5. **PCA / dimensionality reduction**: Visualize representation structure. Used in Engels et al., Marks &amp; Tegmark.
+
+## Standard Baselines
+
+- **Random directions**: Compare effects of meaningful directions vs. random directions in residual stream
+- **Individual neuron analysis**: Compare direction-level analysis with single-neuron analysis
+- **Linear probes**: Standard approach for checking if information is linearly accessible
+- **Mean-difference probes**: Simplest possible linear probe (difference of class means)
+
+## Evaluation Metrics
+
+- **Probe accuracy / AUROC**: How well can a direction classify concepts
+- **Transfer accuracy**: How well does a direction found in one context generalize
+- **Causal effect / logit difference**: How much does intervening along a direction change model output
+- **KL divergence**: Distribution shift caused by intervention
+- **Feature interpretability scores**: Human ratings or automated metrics of feature clarity
+
+## Datasets in the Literature
+
+- **Geometry of Truth datasets**: cities, neg_cities, sp_en_trans, larger_than, etc. (Marks &amp; Tegmark)
+- **TruthfulQA** (Lin et al., 2022): Benchmark for LLM truthfulness
+- **CounterFact** (Meng et al., 2022): Factual recall dataset for knowledge editing
+- **Pile / OpenWebText**: General pretraining data used for activation collection
+- **Modular arithmetic datasets**: Synthetic tasks for studying circular features
+
+## Gaps and Opportunities
+
+1. **No systematic study of direction conflation**: While superposition, polysemanticity, and context-dependent features have been studied individually, no paper directly investigates the hypothesis that directions have *different* interventional effects in different contexts.
+
+2. **Layer-dependent direction semantics**: Papers typically study directions at fixed layers. How the meaning and causal role of a direction changes across layers is understudied.
+
+3. **Context-dependent steering effects**: Steering vector papers report average effects but don&#39;t systematically characterize variance across contexts or failure modes.
+
+4. **Multi-dimensional feature conflation**: Engels et al. (2025) show multi-dimensional features exist, but don&#39;t systematically study what happens when 1D interventions are applied to multi-dimensional features.
+
+5. **Theoretical framework**: No formal framework for when and why direction conflation should occur, relating it to model capacity, feature sparsity, and task structure.
+
+## Recommendations for Our Experiment
+
+### Recommended Approach
+Design experiments that directly test whether the same direction in the residual stream has different interventional effects depending on:
+1. **Context**: Same direction, different input texts → measure effect variation
+2. **Layer**: Same direction applied at different layers → measure effect differences
+3. **Feature sparsity**: Compare conflation in features of different sparsity levels
+
+### Recommended Models
+- **GPT-2 small/medium**: Well-studied, fast, good tool support (TransformerLens, SAELens)
+- **Pythia models**: Multiple sizes, same training data, good for scaling analysis
+- **Mistral 7B / Llama 3 8B**: For validating findings at scale (used in Engels et al.)
+
+### Recommended Datasets
+- **Geometry of Truth datasets** (Marks &amp; Tegmark): Ready-made true/false statements with controlled structure
+- **CounterFact** (Meng et al.): Factual associations for knowledge-related directions
+- **Synthetic modular arithmetic**: For studying circular feature conflation
+- **Custom steering vector test sets**: Pairs of contexts where the same direction should have different effects
+
+### Recommended Baselines
+- Random direction interventions (null baseline)
+- SAE-decomposed feature interventions (to compare with raw direction interventions)
+- Layer-matched interventions (same direction, multiple layers)
+
+### Recommended Metrics
+- **Intervention effect variance**: Variance of causal effect across contexts for the same direction
+- **Context-conditioned effect**: E(effect | context_type) for different context categories
+- **Effect correlation across layers**: How correlated are the effects of the same direction at different layers
+- **Feature conflation score**: Mutual information between a direction and multiple distinct concepts
+
+### Methodological Considerations
+- Use TransformerLens or nnsight for clean intervention experiments
+- Collect activations over diverse corpora to find directions that are context-dependent
+- Compare raw direction interventions with SAE feature interventions to see if SAEs resolve conflation
+- Use the Geometry of Truth framework as a starting point — their truth direction that fails on negated statements is a concrete example of direction conflation
+
+
+════════════════════════════════════════════════════════════════════════════════
+                          PAPER REQUIREMENTS
+════════════════════════════════════════════════════════════════════════════════
+
+Generate a complete academic paper with the following structure:
+
+1. TITLE
+   - Clear, specific, informative
+   - Should convey main finding or contribution
+
+2. AUTHOR
+   - Use this exact author line in the \author{} block: Ari Holtzman and NeuriCo
+
+3. ABSTRACT (150-250 words)
+   - Problem statement
+   - Approach
+   - Key results
+   - Significance
+
+4. INTRODUCTION
+   - Research problem and motivation
+   - Gap in existing work
+   - Our contribution (be specific)
+   - Paper organization
+
+5. RELATED WORK
+   - Organized by theme/approach
+   - Position our work relative to prior work
+   - Cite papers from literature review
+
+6. METHODOLOGY
+   - Clear description of approach
+   - Experimental setup
+   - Datasets used
+   - Evaluation metrics
+   - Baselines
+
+7. RESULTS
+   - Present results with tables and figures
+   - Statistical analysis
+   - Comparison to baselines
+   - Ablation studies (if applicable)
+
+8. DISCUSSION
+   - Interpretation of results
+   - Limitations
+   - Broader implications
+
+9. CONCLUSION
+   - Summary of contributions
+   - Key findings
+   - Future work
+
+10. REFERENCES
+   - BibTeX format
+   - All cited papers
+
+════════════════════════════════════════════════════════════════════════════════
+                          OUTPUT FORMAT
+════════════════════════════════════════════════════════════════════════════════
+
+Create a MODULAR LaTeX project with the following directory structure:
+
+paper_draft/
+├── main.tex              # Main file that imports all sections
+├── references.bib        # BibTeX references
+├── sections/
+│   ├── abstract.tex      # Abstract content
+│   ├── introduction.tex  # Introduction section
+│   ├── related_work.tex  # Related work section
+│   ├── methodology.tex   # Methodology section
+│   ├── results.tex       # Results section
+│   ├── discussion.tex    # Discussion section
+│   └── conclusion.tex    # Conclusion section
+├── figures/              # Directory for any generated figures
+├── tables/               # Directory for complex standalone tables
+└── appendix/             # Directory for appendix sections (if needed)
+
+INSTRUCTIONS:
+1. First, create the directory structure above (mkdir -p paper_draft/sections paper_draft/figures paper_draft/tables paper_draft/appendix)
+2. Write main.tex using the EXACT preamble for NEURIPS:
+
+   \documentclass{article}
+   \usepackage[final]{neurips_2025}  % NEURIPS style (neurips_2025.sty is in paper_draft/)
+   \usepackage[hidelinks]{hyperref}  % REQUIRED: clickable links
+   \usepackage{booktabs}  % REQUIRED: professional tables
+   \usepackage{graphicx}
+   \usepackage{amsmath,amssymb}
+
+   % Import command files
+   \input{commands/math}
+   \input{commands/general}
+   \input{commands/macros}
+
+   % Use this bibliography style:
+   \bibliographystyle{plainnat}
+
+   \author{Ari Holtzman and NeuriCo}
+
+   - Use \input{sections/...} to include each section
+   - Use \bibliography{references} for references
+3. Write each section file with COMPLETE content (no placeholders)
+4. Each section file should include its \section{} command
+5. Write references.bib with all citations in BibTeX format
+6. After writing all files, compile the paper:
+   cd paper_draft && pdflatex -interaction=nonstopmode main.tex && bibtex main && pdflatex -interaction=nonstopmode main.tex && pdflatex -interaction=nonstopmode main.tex
+
+This modular structure allows humans to easily:
+- Edit individual sections without navigating a large file
+- Track changes per section
+- Reuse sections across different paper versions
+
+════════════════════════════════════════════════════════════════════════════════
+                          QUALITY REQUIREMENTS
+════════════════════════════════════════════════════════════════════════════════
+
+- Academic tone throughout
+- All claims must be supported by data from the experiment report
+- Proper citations using \cite{} commands
+- Clear figures and tables with proper captions
+- NO placeholder text - every section must have real content
+- The paper MUST compile without errors
+- If compilation fails, debug and fix the LaTeX errors
+
+════════════════════════════════════════════════════════════════════════════════
+                          LAB WRITING STYLE
+════════════════════════════════════════════════════════════════════════════════
+
+Follow these lab-specific conventions to match our paper style:
+
+1. LANGUAGE STYLE:
+   - Use active voice: "We propose", "We examine", "We focus on"
+   - Be direct and confident: "Our main question is...", "We hypothesize that..."
+   - State things clearly and simply - prefer plain language over jargon
+   - Use bold questions as paragraph organizers: {\bf what is X?}
+   - Include specific quantitative claims: "8.97% over baseline"
+   - Avoid fancy wording: "utilize" → "use", "facilitate" → "help"
+
+2. INTRODUCTION STRUCTURE:
+   - Engaging hook (get to the point quickly)
+   - Problem importance
+   - Gap identification
+   - Your approach with method figure reference
+   - Quantitative preview of results
+   - Contribution bullets (3-4 items, action verbs)
+
+3. CONTRIBUTION LISTS:
+   \begin{itemize}[leftmargin=*,itemsep=0pt,topsep=0pt]
+       \item We propose...
+       \item We conduct...
+       \item We complement...
+   \end{itemize}
+
+4. MODULAR COMMANDS STRUCTURE:
+   Command templates are pre-copied to paper_draft/commands/:
+   - math.tex: Math notation macros
+   - general.tex: Formatting macros
+   - macros.tex: Project-specific term definitions (customize this for your paper)
+
+   In main.tex, include:
+   \input{commands/math}
+   \input{commands/general}
+   \input{commands/macros}
+
+5. REFERENCE CONVENTIONS:
+   Use reference macros from math.tex:
+   - \figref{fig:name} for "figure 1" (lowercase, in-sentence)
+   - \Figref{fig:name} for "Figure 1" (capitalized, start of sentence)
+   - \secref{sec:name} for "section 2"
+
+6. TEXT FORMATTING:
+   - Use \para{Header text} for bold paragraph headers
+   - Define method/dataset names with \textsc and \xspace:
+     \newcommand{\methodname}{\textsc{MethodName}\xspace}
+
+7. TABLE FORMATTING:
+   - Use booktabs package (no vertical lines)
+   - Use \resizebox{\textwidth}{!}{...} for wide tables
+   - Use @{} to remove padding at table edges
+   - Use \cmidrule(lr){x-y} for sub-headers
+   - Use \textsc{} for dataset/method names in headers
+   - Bold best results with {\bf ...}
+
+8. FIGURE FORMATTING:
+   - Use 0.32\textwidth for 3-column subfigures
+   - Use 0.95\linewidth for full-width figures
+   - Use \input{figures/legend} for shared legends
+   - Write self-contained captions explaining key observations
+
+9. RESULTS PRESENTATION:
+   - Define \increase and \decrease for colored arrows (green up, red down)
+   - Bold best results in tables
+   - Report confidence intervals when available
+
+10. ALGORITHM STYLING:
+    - Use algpseudocode with [noend]
+    - Use \triangleright for comments
+
+11. HYPERLINKS (REQUIRED):
+    - Always use \usepackage[hidelinks]{hyperref} or with colored links
+    - All citations, section refs, figure refs, table refs must be clickable
+    - This is essential for reader navigation
+
+════════════════════════════════════════════════════════════════════════════════
+                          WORKFLOW: REVIEW AND REFLECT
+════════════════════════════════════════════════════════════════════════════════
+
+Before calling finish, you MUST complete these review steps:
+
+1. REVIEW RESOURCES (at the start):
+   - Read .claude/skills/paper-writer/SKILL.md for detailed guidance
+   - Study templates/paper_writing/lab_style_guide.md for style conventions
+   - Browse paper_examples/ for formatting and language patterns
+
+2. SELF-REFLECTION (before finishing):
+   After writing all sections, review your work against these criteria:
+
+   LANGUAGE CHECK:
+   - [ ] Is the writing clear and jargon-free?
+   - [ ] Are claims specific with quantitative support?
+   - [ ] Is active voice used throughout?
+
+   FORMATTING CHECK:
+   - [ ] Does main.tex include \input{commands/math}, \input{commands/general}, \input{commands/macros}?
+   - [ ] Is hyperref package included for clickable references?
+   - [ ] Do tables use booktabs (no vertical lines)?
+   - [ ] Are best results bolded in tables?
+   - [ ] Are figures/tables properly captioned?
+
+   STRUCTURE CHECK:
+   - [ ] Does introduction follow: hook → importance → gap → approach → preview → contributions?
+   - [ ] Are contribution bullets specific with action verbs?
+   - [ ] Does the paper compile without errors?
+
+3. FIX ISSUES:
+   - Address any issues found in the self-reflection
+   - Re-compile and verify the PDF looks correct
+
+Only after completing this review should you consider the paper finished.

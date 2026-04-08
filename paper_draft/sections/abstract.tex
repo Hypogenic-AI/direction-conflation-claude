@@ -1,0 +1,9 @@
+Mechanistic interpretability assumes that directions in a neural network's residual stream correspond to interpretable concepts.
+Steering vectors, linear probes, and representation engineering all rely on this assumption.
+We test whether it holds by measuring the interventional effects of the same direction across different semantic contexts.
+Using GPT-2 Small and the Geometry of Truth datasets, we extract a ``truth'' direction from geographic statements and apply it across five other domains.
+We find clear evidence of \dirconf: the truth direction extracted from affirmative geographic statements (\eg ``The city of Paris is in France'') \emph{reverses} its correlation with truth labels when applied to negated versions of the same statements (correlation $+0.494 \to -0.491$).
+Truth directions from different domains are nearly orthogonal (cosine similarity $0.002$--$0.14$), showing there is no universal truth direction.
+Applying the same direction at different layers produces a $20\times$ variation in effect magnitude.
+PCA analysis reveals that every top-20 principal component across datasets exhibits conflated sign correlations.
+These results demonstrate that \dirconf is a pervasive consequence of superposition: directions in the residual stream encode context-dependent composites of features rather than clean conceptual primitives, with direct implications for the reliability of steering vectors and linear probes.

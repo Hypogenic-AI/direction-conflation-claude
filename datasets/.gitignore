@@ -1,0 +1,19 @@
+# Exclude large data files
+*.bin
+*.pt
+*.safetensors
+*.h5
+*.hdf5
+*.arrow
+*.parquet
+
+# But include documentation, small samples, and JSON/CSV datasets
+!.gitignore
+!README.md
+!**/README.md
+!**/*.json
+!**/*.csv
+!**/*.jsonl
+
+# Exclude counterfact (44MB)
+counterfact.json

@@ -1,0 +1,27 @@
+{
+  "success": true,
+  "stages": {
+    "resource_finder": {
+      "success": true,
+      "completion_marker": "/workspaces/direction-conflation-claude/.resource_finder_complete",
+      "outputs": {
+        "literature_review": "/workspaces/direction-conflation-claude/literature_review.md",
+        "resources_catalog": "/workspaces/direction-conflation-claude/resources.md",
+        "papers_dir": "/workspaces/direction-conflation-claude/papers",
+        "datasets_dir": "/workspaces/direction-conflation-claude/datasets",
+        "code_dir": "/workspaces/direction-conflation-claude/code"
+      },
+      "log_file": "/workspaces/direction-conflation-claude/logs/resource_finder_claude.log",
+      "transcript_file": "/workspaces/direction-conflation-claude/logs/resource_finder_claude_transcript.jsonl",
+      "elapsed_time": 1046.4237749576569
+    },
+    "experiment_runner": {
+      "success": true,
+      "return_code": 0,
+      "elapsed_time": 894.0123183727264,
+      "log_file": "/workspaces/direction-conflation-claude/logs/execution_claude.log",
+      "transcript_file": "/workspaces/direction-conflation-claude/logs/execution_claude_transcript.jsonl"
+    }
+  },
+  "work_dir": "/workspaces/direction-conflation-claude"
+}

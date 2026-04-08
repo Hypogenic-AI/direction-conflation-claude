@@ -1,0 +1,36 @@
+\section{Related Work}
+\label{sec:related}
+
+\para{Superposition and polysemanticity.}
+\citet{elhage2022toy} introduce \emph{toy models of superposition}, showing that neural networks store more features than dimensions by packing them into non-orthogonal directions.
+Features organize into geometric structures (digons, triangles, pentagons), and the degree of superposition depends on feature sparsity and importance.
+\citet{bricken2023towards} extend this to real transformers, using sparse autoencoders (SAEs) to decompose polysemantic neurons into monosemantic features.
+\citet{templeton2024scaling} scale SAE-based feature extraction to Claude 3 Sonnet, finding millions of interpretable features.
+\citet{gao2024scaling} introduce TopK SAEs and systematic evaluation methods.
+Our work provides empirical evidence for a direct consequence of superposition that these papers predict but do not measure: the same direction can have qualitatively different interventional effects in different contexts.
+
+\para{Linear representations and truth probes.}
+The linear representation hypothesis \cite{park2023linear} formalizes the claim that concepts are represented as linear directions in LLM activation spaces.
+\citet{marks2024geometry} demonstrate that truth and falsehood are linearly separable in residual stream activations, with probes trained on one dataset (\eg geographic statements) sometimes transferring to others (\eg Spanish translations).
+However, they also note that transfer is inconsistent across domains---a finding our results explain.
+\citet{gurnee2023language} show that spatial and temporal information is linearly encoded, but these representations are inherently multi-dimensional, creating opportunities for conflation between correlated features (\eg latitude and temperature).
+Our work directly tests the reliability of linear truth directions across contexts, showing that transfer failure is not noise but a systematic consequence of conflation.
+
+\para{Steering vectors and causal interventions.}
+\citet{turner2023activation} introduce activation addition (\actadd), computing steering vectors as mean-difference directions between prompt pairs and adding them during inference.
+\citet{zou2023representation} propose representation engineering, a broader framework for reading and writing concept-specific directions.
+\citet{meng2022locating} use causal tracing to identify that factual knowledge is stored in mid-layer MLPs, and develop ROME for targeted fact editing.
+These methods assume that a direction has a consistent causal role.
+Our results show that this assumption can fail dramatically: the same direction that pushes toward truth in one syntactic frame pushes toward falsehood in another.
+
+\para{Multi-dimensional and non-linear features.}
+\citet{engels2025not} demonstrate that some features are irreducibly multi-dimensional---days of the week and months of the year form circles in activation space.
+Any one-dimensional direction through such a circle conflates multiple feature values.
+Their finding is a special case of the general phenomenon we document: direction conflation arises whenever a concept requires more dimensions than the direction provides, or whenever multiple concepts share the same direction due to superposition.
+\citet{marks2024sparse} discover interpretable causal graphs using SAE features as nodes, showing that the same feature can participate in different circuits---another manifestation of context-dependent feature roles.
+
+\para{Mechanistic interpretability methodology.}
+\citet{geiger2023causal} formalize when a high-level causal model faithfully describes a neural network via causal abstraction.
+\citet{syed2023attribution} introduce attribution patching for efficient causal analysis at scale.
+\citet{gurnee2024universal} study neuron universality across GPT-2 seeds, finding that only 1--5\% of neurons are universal---suggesting most directions have context-dependent roles.
+Our work complements these methodological contributions by providing a concrete, measurable failure mode: directions that appear interpretable in one context have opposite effects in another.

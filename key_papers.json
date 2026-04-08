@@ -1,0 +1,135 @@
+[
+  {
+    "arxiv_id": "2209.10652",
+    "title": "Toy Models of Superposition",
+    "authors": "Elhage et al.",
+    "year": 2022,
+    "why": "Foundational paper on superposition in neural networks"
+  },
+  {
+    "arxiv_id": "2310.01405",
+    "title": "Towards Monosemanticity: Decomposing Language Models With Dictionary Learning",
+    "authors": "Bricken et al. (Anthropic)",
+    "year": 2023,
+    "why": "SAE-based decomposition of MLP neurons into monosemantic features"
+  },
+  {
+    "arxiv_id": "2406.04093",
+    "title": "Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet",
+    "authors": "Templeton et al. (Anthropic)",
+    "year": 2024,
+    "why": "Scaling SAEs to production models"
+  },
+  {
+    "arxiv_id": "2304.14997",
+    "title": "Locating and Editing Factual Associations in GPT",
+    "authors": "Meng et al.",
+    "year": 2022,
+    "why": "ROME - causal tracing and editing in residual stream"
+  },
+  {
+    "arxiv_id": "2202.05262",
+    "title": "Locating and Editing Factual Associations in GPT",
+    "authors": "Meng et al.",
+    "year": 2022,
+    "why": "ROME - original"
+  },
+  {
+    "arxiv_id": "2310.06824",
+    "title": "Representation Engineering: A Top-Down Approach to AI Transparency",
+    "authors": "Zou et al.",
+    "year": 2023,
+    "why": "RepE - finding and using control vectors/directions"
+  },
+  {
+    "arxiv_id": "2308.10248",
+    "title": "Activation Addition: Steering Language Models Without Optimization",
+    "authors": "Turner et al.",
+    "year": 2023,
+    "why": "Steering vectors via activation addition"
+  },
+  {
+    "arxiv_id": "2311.03658",
+    "title": "The Linear Representation Hypothesis and the Geometry of Large Language Models",
+    "authors": "Park et al.",
+    "year": 2023,
+    "why": "Linear representation hypothesis"
+  },
+  {
+    "arxiv_id": "2310.15154",
+    "title": "Language Models Represent Space and Time",
+    "authors": "Gurnee and Tegmark",
+    "year": 2023,
+    "why": "Linear probes for spatial/temporal representations"
+  },
+  {
+    "arxiv_id": "2309.08600",
+    "title": "Attribution Patching: Activation Patching At Industrial Scale",
+    "authors": "Syed et al.",
+    "year": 2023,
+    "why": "Efficient causal intervention methods"
+  },
+  {
+    "arxiv_id": "2403.19647",
+    "title": "Sparse Feature Circuits: Discovering and Editing Interpretable Causal Graphs in Language Models",
+    "authors": "Marks et al.",
+    "year": 2024,
+    "why": "Circuit-level analysis with SAE features"
+  },
+  {
+    "arxiv_id": "2301.04709",
+    "title": "Causal Abstraction: A Theoretical Foundation for Mechanistic Interpretability",
+    "authors": "Geiger et al.",
+    "year": 2023,
+    "why": "Theoretical framework for interventional interpretability"
+  },
+  {
+    "arxiv_id": "2404.16014",
+    "title": "Sparse Autoencoders Find Highly Interpretable Linguistic Features in Language Models",
+    "authors": "Cunningham et al.",
+    "year": 2024,
+    "why": "SAE feature analysis and interpretability"
+  },
+  {
+    "arxiv_id": "2408.05147",
+    "title": "Scaling and evaluating sparse autoencoders",
+    "authors": "Gao et al. (OpenAI)",
+    "year": 2024,
+    "why": "TopK SAEs and evaluation methods"
+  },
+  {
+    "arxiv_id": "2305.01610",
+    "title": "Not All Language Model Features Are Linear",
+    "authors": "Engels et al.",
+    "year": 2024,
+    "why": "Multi-dimensional and non-linear features"
+  },
+  {
+    "arxiv_id": "2410.13928",
+    "title": "Geometry of Concepts: Sparse Autoencoder Feature Structure",
+    "authors": "Engels et al.",
+    "year": 2024,
+    "why": "Geometric structure of SAE features"
+  },
+  {
+    "arxiv_id": "2405.14860",
+    "title": "Not All Language Model Features Are Linear",
+    "authors": "Engels et al.",
+    "year": 2024,
+    "why": "Circular/non-linear features challenge linear direction assumption"
+  },
+  {
+    "arxiv_id": "2501.06254",
+    "title": "Rethinking Evaluation of Sparse Autoencoders through the Representation of Polysemantic Neurons",
+    "authors": "Various",
+    "year": 2025,
+    "why": "Polysemanticity evaluation"
+  },
+  {
+    "arxiv_id": "2403.14608",
+    "title": "The Residual Stream Norm Grows Exponentially Across Transformer Layers",
+    "authors": "Various",
+    "year": 2024,
+    "why": "Residual stream behavior across layers"
+  }
+]

@@ -1,0 +1,443 @@
+[
+  {
+    "prompt": "If today is Monday, then 1 day from now it will be",
+    "answer": " Tuesday",
+    "start_day": "Monday",
+    "offset": 1,
+    "result_day": "Tuesday",
+    "start_idx": 0,
+    "result_idx": 1
+  },
+  {
+    "prompt": "If today is Monday, then 2 days from now it will be",
+    "answer": " Wednesday",
+    "start_day": "Monday",
+    "offset": 2,
+    "result_day": "Wednesday",
+    "start_idx": 0,
+    "result_idx": 2
+  },
+  {
+    "prompt": "If today is Monday, then 3 days from now it will be",
+    "answer": " Thursday",
+    "start_day": "Monday",
+    "offset": 3,
+    "result_day": "Thursday",
+    "start_idx": 0,
+    "result_idx": 3
+  },
+  {
+    "prompt": "If today is Monday, then 4 days from now it will be",
+    "answer": " Friday",
+    "start_day": "Monday",
+    "offset": 4,
+    "result_day": "Friday",
+    "start_idx": 0,
+    "result_idx": 4
+  },
+  {
+    "prompt": "If today is Monday, then 5 days from now it will be",
+    "answer": " Saturday",
+    "start_day": "Monday",
+    "offset": 5,
+    "result_day": "Saturday",
+    "start_idx": 0,
+    "result_idx": 5
+  },
+  {
+    "prompt": "If today is Monday, then 6 days from now it will be",
+    "answer": " Sunday",
+    "start_day": "Monday",
+    "offset": 6,
+    "result_day": "Sunday",
+    "start_idx": 0,
+    "result_idx": 6
+  },
+  {
+    "prompt": "If today is Monday, then 7 days from now it will be",
+    "answer": " Monday",
+    "start_day": "Monday",
+    "offset": 7,
+    "result_day": "Monday",
+    "start_idx": 0,
+    "result_idx": 0
+  },
+  {
+    "prompt": "If today is Tuesday, then 1 day from now it will be",
+    "answer": " Wednesday",
+    "start_day": "Tuesday",
+    "offset": 1,
+    "result_day": "Wednesday",
+    "start_idx": 1,
+    "result_idx": 2
+  },
+  {
+    "prompt": "If today is Tuesday, then 2 days from now it will be",
+    "answer": " Thursday",
+    "start_day": "Tuesday",
+    "offset": 2,
+    "result_day": "Thursday",
+    "start_idx": 1,
+    "result_idx": 3
+  },
+  {
+    "prompt": "If today is Tuesday, then 3 days from now it will be",
+    "answer": " Friday",
+    "start_day": "Tuesday",
+    "offset": 3,
+    "result_day": "Friday",
+    "start_idx": 1,
+    "result_idx": 4
+  },
+  {
+    "prompt": "If today is Tuesday, then 4 days from now it will be",
+    "answer": " Saturday",
+    "start_day": "Tuesday",
+    "offset": 4,
+    "result_day": "Saturday",
+    "start_idx": 1,
+    "result_idx": 5
+  },
+  {
+    "prompt": "If today is Tuesday, then 5 days from now it will be",
+    "answer": " Sunday",
+    "start_day": "Tuesday",
+    "offset": 5,
+    "result_day": "Sunday",
+    "start_idx": 1,
+    "result_idx": 6
+  },
+  {
+    "prompt": "If today is Tuesday, then 6 days from now it will be",
+    "answer": " Monday",
+    "start_day": "Tuesday",
+    "offset": 6,
+    "result_day": "Monday",
+    "start_idx": 1,
+    "result_idx": 0
+  },
+  {
+    "prompt": "If today is Tuesday, then 7 days from now it will be",
+    "answer": " Tuesday",
+    "start_day": "Tuesday",
+    "offset": 7,
+    "result_day": "Tuesday",
+    "start_idx": 1,
+    "result_idx": 1
+  },
+  {
+    "prompt": "If today is Wednesday, then 1 day from now it will be",
+    "answer": " Thursday",
+    "start_day": "Wednesday",
+    "offset": 1,
+    "result_day": "Thursday",
+    "start_idx": 2,
+    "result_idx": 3
+  },
+  {
+    "prompt": "If today is Wednesday, then 2 days from now it will be",
+    "answer": " Friday",
+    "start_day": "Wednesday",
+    "offset": 2,
+    "result_day": "Friday",
+    "start_idx": 2,
+    "result_idx": 4
+  },
+  {
+    "prompt": "If today is Wednesday, then 3 days from now it will be",
+    "answer": " Saturday",
+    "start_day": "Wednesday",
+    "offset": 3,
+    "result_day": "Saturday",
+    "start_idx": 2,
+    "result_idx": 5
+  },
+  {
+    "prompt": "If today is Wednesday, then 4 days from now it will be",
+    "answer": " Sunday",
+    "start_day": "Wednesday",
+    "offset": 4,
+    "result_day": "Sunday",
+    "start_idx": 2,
+    "result_idx": 6
+  },
+  {
+    "prompt": "If today is Wednesday, then 5 days from now it will be",
+    "answer": " Monday",
+    "start_day": "Wednesday",
+    "offset": 5,
+    "result_day": "Monday",
+    "start_idx": 2,
+    "result_idx": 0
+  },
+  {
+    "prompt": "If today is Wednesday, then 6 days from now it will be",
+    "answer": " Tuesday",
+    "start_day": "Wednesday",
+    "offset": 6,
+    "result_day": "Tuesday",
+    "start_idx": 2,
+    "result_idx": 1
+  },
+  {
+    "prompt": "If today is Wednesday, then 7 days from now it will be",
+    "answer": " Wednesday",
+    "start_day": "Wednesday",
+    "offset": 7,
+    "result_day": "Wednesday",
+    "start_idx": 2,
+    "result_idx": 2
+  },
+  {
+    "prompt": "If today is Thursday, then 1 day from now it will be",
+    "answer": " Friday",
+    "start_day": "Thursday",
+    "offset": 1,
+    "result_day": "Friday",
+    "start_idx": 3,
+    "result_idx": 4
+  },
+  {
+    "prompt": "If today is Thursday, then 2 days from now it will be",
+    "answer": " Saturday",
+    "start_day": "Thursday",
+    "offset": 2,
+    "result_day": "Saturday",
+    "start_idx": 3,
+    "result_idx": 5
+  },
+  {
+    "prompt": "If today is Thursday, then 3 days from now it will be",
+    "answer": " Sunday",
+    "start_day": "Thursday",
+    "offset": 3,
+    "result_day": "Sunday",
+    "start_idx": 3,
+    "result_idx": 6
+  },
+  {
+    "prompt": "If today is Thursday, then 4 days from now it will be",
+    "answer": " Monday",
+    "start_day": "Thursday",
+    "offset": 4,
+    "result_day": "Monday",
+    "start_idx": 3,
+    "result_idx": 0
+  },
+  {
+    "prompt": "If today is Thursday, then 5 days from now it will be",
+    "answer": " Tuesday",
+    "start_day": "Thursday",
+    "offset": 5,
+    "result_day": "Tuesday",
+    "start_idx": 3,
+    "result_idx": 1
+  },
+  {
+    "prompt": "If today is Thursday, then 6 days from now it will be",
+    "answer": " Wednesday",
+    "start_day": "Thursday",
+    "offset": 6,
+    "result_day": "Wednesday",
+    "start_idx": 3,
+    "result_idx": 2
+  },
+  {
+    "prompt": "If today is Thursday, then 7 days from now it will be",
+    "answer": " Thursday",
+    "start_day": "Thursday",
+    "offset": 7,
+    "result_day": "Thursday",
+    "start_idx": 3,
+    "result_idx": 3
+  },
+  {
+    "prompt": "If today is Friday, then 1 day from now it will be",
+    "answer": " Saturday",
+    "start_day": "Friday",
+    "offset": 1,
+    "result_day": "Saturday",
+    "start_idx": 4,
+    "result_idx": 5
+  },
+  {
+    "prompt": "If today is Friday, then 2 days from now it will be",
+    "answer": " Sunday",
+    "start_day": "Friday",
+    "offset": 2,
+    "result_day": "Sunday",
+    "start_idx": 4,
+    "result_idx": 6
+  },
+  {
+    "prompt": "If today is Friday, then 3 days from now it will be",
+    "answer": " Monday",
+    "start_day": "Friday",
+    "offset": 3,
+    "result_day": "Monday",
+    "start_idx": 4,
+    "result_idx": 0
+  },
+  {
+    "prompt": "If today is Friday, then 4 days from now it will be",
+    "answer": " Tuesday",
+    "start_day": "Friday",
+    "offset": 4,
+    "result_day": "Tuesday",
+    "start_idx": 4,
+    "result_idx": 1
+  },
+  {
+    "prompt": "If today is Friday, then 5 days from now it will be",
+    "answer": " Wednesday",
+    "start_day": "Friday",
+    "offset": 5,
+    "result_day": "Wednesday",
+    "start_idx": 4,
+    "result_idx": 2
+  },
+  {
+    "prompt": "If today is Friday, then 6 days from now it will be",
+    "answer": " Thursday",
+    "start_day": "Friday",
+    "offset": 6,
+    "result_day": "Thursday",
+    "start_idx": 4,
+    "result_idx": 3
+  },
+  {
+    "prompt": "If today is Friday, then 7 days from now it will be",
+    "answer": " Friday",
+    "start_day": "Friday",
+    "offset": 7,
+    "result_day": "Friday",
+    "start_idx": 4,
+    "result_idx": 4
+  },
+  {
+    "prompt": "If today is Saturday, then 1 day from now it will be",
+    "answer": " Sunday",
+    "start_day": "Saturday",
+    "offset": 1,
+    "result_day": "Sunday",
+    "start_idx": 5,
+    "result_idx": 6
+  },
+  {
+    "prompt": "If today is Saturday, then 2 days from now it will be",
+    "answer": " Monday",
+    "start_day": "Saturday",
+    "offset": 2,
+    "result_day": "Monday",
+    "start_idx": 5,
+    "result_idx": 0
+  },
+  {
+    "prompt": "If today is Saturday, then 3 days from now it will be",
+    "answer": " Tuesday",
+    "start_day": "Saturday",
+    "offset": 3,
+    "result_day": "Tuesday",
+    "start_idx": 5,
+    "result_idx": 1
+  },
+  {
+    "prompt": "If today is Saturday, then 4 days from now it will be",
+    "answer": " Wednesday",
+    "start_day": "Saturday",
+    "offset": 4,
+    "result_day": "Wednesday",
+    "start_idx": 5,
+    "result_idx": 2
+  },
+  {
+    "prompt": "If today is Saturday, then 5 days from now it will be",
+    "answer": " Thursday",
+    "start_day": "Saturday",
+    "offset": 5,
+    "result_day": "Thursday",
+    "start_idx": 5,
+    "result_idx": 3
+  },
+  {
+    "prompt": "If today is Saturday, then 6 days from now it will be",
+    "answer": " Friday",
+    "start_day": "Saturday",
+    "offset": 6,
+    "result_day": "Friday",
+    "start_idx": 5,
+    "result_idx": 4
+  },
+  {
+    "prompt": "If today is Saturday, then 7 days from now it will be",
+    "answer": " Saturday",
+    "start_day": "Saturday",
+    "offset": 7,
+    "result_day": "Saturday",
+    "start_idx": 5,
+    "result_idx": 5
+  },
+  {
+    "prompt": "If today is Sunday, then 1 day from now it will be",
+    "answer": " Monday",
+    "start_day": "Sunday",
+    "offset": 1,
+    "result_day": "Monday",
+    "start_idx": 6,
+    "result_idx": 0
+  },
+  {
+    "prompt": "If today is Sunday, then 2 days from now it will be",
+    "answer": " Tuesday",
+    "start_day": "Sunday",
+    "offset": 2,
+    "result_day": "Tuesday",
+    "start_idx": 6,
+    "result_idx": 1
+  },
+  {
+    "prompt": "If today is Sunday, then 3 days from now it will be",
+    "answer": " Wednesday",
+    "start_day": "Sunday",
+    "offset": 3,
+    "result_day": "Wednesday",
+    "start_idx": 6,
+    "result_idx": 2
+  },
+  {
+    "prompt": "If today is Sunday, then 4 days from now it will be",
+    "answer": " Thursday",
+    "start_day": "Sunday",
+    "offset": 4,
+    "result_day": "Thursday",
+    "start_idx": 6,
+    "result_idx": 3
+  },
+  {
+    "prompt": "If today is Sunday, then 5 days from now it will be",
+    "answer": " Friday",
+    "start_day": "Sunday",
+    "offset": 5,
+    "result_day": "Friday",
+    "start_idx": 6,
+    "result_idx": 4
+  },
+  {
+    "prompt": "If today is Sunday, then 6 days from now it will be",
+    "answer": " Saturday",
+    "start_day": "Sunday",
+    "offset": 6,
+    "result_day": "Saturday",
+    "start_idx": 6,
+    "result_idx": 5
+  },
+  {
+    "prompt": "If today is Sunday, then 7 days from now it will be",
+    "answer": " Sunday",
+    "start_day": "Sunday",
+    "offset": 7,
+    "result_day": "Sunday",
+    "start_idx": 6,
+    "result_idx": 6
+  }
+]

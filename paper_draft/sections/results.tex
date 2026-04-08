@@ -1,0 +1,181 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Truth Directions Are Domain-Specific}
+\label{sec:res_similarity}
+
+We first measure the cosine similarity between truth directions extracted from each dataset at layer 8.
+If a universal truth direction exists, these directions should be aligned.
+\Tabref{tab:cosine} shows the opposite: cross-domain similarities are near zero.
+
+\begin{table}[t]
+    \centering
+    \caption{Cosine similarity between truth directions extracted from different datasets at layer 8. Cross-domain similarities are near zero, indicating no shared truth direction. The \cities and \negcities directions are nearly anti-parallel ($-0.940$).}
+    \begin{tabular}{@{}lcccc@{}}
+        \toprule
+        & \cities & \negcities & \companies & \largerthan \\
+        \midrule
+        \cities      & $1.000$ & $\mathbf{-0.940}$ & $0.024$ & $0.043$ \\
+        \negcities   & $-0.940$ & $1.000$ & --- & --- \\
+        \companies   & $0.024$ & --- & $1.000$ & $0.002$ \\
+        \commonclaim & $0.138$ & --- & $0.053$ & --- \\
+        \largerthan  & $0.043$ & --- & $0.002$ & $1.000$ \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:cosine}
+\end{table}
+
+The \cities and \negcities directions are anti-parallel with cosine similarity $-0.940$, despite both datasets containing the same geographic content with only one word changed (``is in'' vs.\ ``is not in'').
+All other cross-domain similarities fall between $0.002$ and $0.138$.
+This immediately shows that the model does not use a single direction to represent truth---each domain's ``truth'' lives in a different part of the $768$-dimensional space.
+\Figref{fig:similarity} visualizes the full similarity matrix.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.55\linewidth]{../figures/fig2_direction_similarity.png}
+    \caption{Cosine similarity heatmap between truth directions from different datasets. Off-diagonal entries are near zero except for the \cities--\negcities pair, which is strongly anti-parallel ($-0.940$). There is no universal truth direction.}
+    \label{fig:similarity}
+\end{figure}
+
+\subsection{The Same Direction Has Opposite Effects Across Contexts}
+\label{sec:res_cross}
+
+\Tabref{tab:cross} presents our central result: the cross-application matrix, where each row is a truth direction extracted from one dataset and each column is the correlation of that direction with truth labels on a different dataset.
+
+\begin{table}[t]
+    \centering
+    \caption{Cross-application matrix: point-biserial correlation between a truth direction (row) and truth labels on a target dataset (column). The \cities direction has correlation $+0.494$ on \cities but $-0.491$ on \negcities---a near-perfect sign reversal. Diagonal entries (same dataset) are in \textbf{bold}. Best off-diagonal magnitude per row is \underline{underlined}.}
+    \begin{tabular}{@{}lcccc@{}}
+        \toprule
+        Direction $\downarrow$ \hspace{1pt} Target $\rightarrow$ & \cities & \negcities & \companies & \largerthan \\
+        \midrule
+        \cities      & $\mathbf{+0.494}$ & $\underline{-0.491}$ & $-0.084$ & $-0.117$ \\
+        \negcities   & $\underline{-0.495}$ & $\mathbf{+0.494}$ & $+0.083$ & $+0.121$ \\
+        \companies   & $+0.050$ & $-0.052$ & $\mathbf{+0.599}$ & $\underline{-0.180}$ \\
+        \largerthan  & $+0.017$ & $-0.001$ & $+0.104$ & $\mathbf{+0.458}$ \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:cross}
+\end{table}
+
+The most striking result: the \cities direction has correlation $+0.494$ on \cities statements but $-0.491$ on \negcities statements.
+The same direction that pushes activations toward truth on affirmative geographic statements pushes toward \emph{falsehood} on negated statements.
+This is \dirconf: the direction does not encode ``truth'' but rather ``affirmative geographic correctness,'' and adding a negation word completely flips its causal role.
+
+Each direction works best on its own dataset (diagonal entries are the highest-magnitude values per row).
+Cross-domain effects are weak ($|r| < 0.2$), confirming that truth representations do not transfer across semantic domains.
+The \companies direction shows notable anti-correlation with \largerthan truth ($-0.180$), indicating cross-domain interference even between unrelated domains.
+
+\Figref{fig:cross} visualizes the full cross-effects matrix.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.55\linewidth]{../figures/fig1_direction_conflation.png}
+    \caption{Cross-effects heatmap showing the correlation of each truth direction (row) with truth labels on each target dataset (column). The sign reversal between \cities and \negcities (red vs.\ blue) is the clearest evidence of \dirconf.}
+    \label{fig:cross}
+\end{figure}
+
+\subsection{Probe Accuracy Confirms Flipped Polarity}
+\label{sec:res_probe}
+
+To further validate the sign reversal, we measure probe accuracy---the classification accuracy achieved by using the sign of the projection onto the \cities direction as the predicted truth label (\tabref{tab:probe}).
+
+\begin{table}[t]
+    \centering
+    \caption{Probe accuracy of the \cities truth direction applied to each dataset. The direction achieves comparable accuracy on both \cities and \negcities, but with flipped polarity: positive projection means ``true'' on \cities but ``false'' on \negcities. Accuracy is near chance for other domains.}
+    \begin{tabular}{@{}lcc@{}}
+        \toprule
+        Dataset & Accuracy & Alignment \\
+        \midrule
+        \cities      & $0.750$ & Positive projection = true \\
+        \negcities   & $0.735$ & Positive projection = \textbf{false} \\
+        \companies   & $0.505$ & $\approx$ chance \\
+        \largerthan  & $0.510$ & $\approx$ chance \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:probe}
+\end{table}
+
+The \cities direction classifies geographic correctness, not truth.
+On \cities, ``correct country'' coincides with ``true,'' so the probe works.
+On \negcities, ``correct country'' coincides with ``false'' (because the statement asserts the city is \emph{not} in the correct country), so the probe works with inverted polarity.
+On non-geographic domains, the direction carries no relevant information and accuracy is at chance.
+
+\subsection{Layer-Dependent Effect Magnitude}
+\label{sec:res_layer}
+
+We apply the layer-8 truth direction at every layer $\ell \in \{0, \ldots, 11\}$ via activation addition ($\alpha = 4.0$) and measure the mean absolute logit diff change on \cities statements.
+\Figref{fig:layer} shows the results.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.65\linewidth]{../figures/fig3_layer_sweep.png}
+    \caption{Effect magnitude (mean $|\Delta_{\text{logit}}|$) when the layer-8 truth direction is added at each layer. Early layers show $20\times$ larger effects than late layers, consistent with the residual stream norm growth documented by prior work.}
+    \label{fig:layer}
+\end{figure}
+
+\begin{table}[t]
+    \centering
+    \caption{Mean logit diff change by layer group when the layer-8 truth direction is applied via activation addition ($\alpha = 4.0$). Effects vary by ${\sim}20\times$ across layers. ANOVA: $F = 1246.3$, $p < 10^{-6}$.}
+    \begin{tabular}{@{}lcc@{}}
+        \toprule
+        Layer group & Mean $|\Delta_{\text{logit}}|$ & Relative effect \\
+        \midrule
+        Early (0--3)  & $0.138$--$0.300$ & Large \\
+        Mid (4--7)    & $0.075$--$0.249$ & Medium \\
+        Late (8--11)  & $0.014$--$0.056$ & Small \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:layer}
+\end{table}
+
+The effect varies by approximately $20\times$ between the strongest (layer 3, $\Delta = 0.300$) and weakest (layer 11, $\Delta = 0.014$) layers.
+While we do not observe sign changes in this particular case, the dramatic magnitude variation confirms that the same direction has very different causal importance at different layers.
+One-way ANOVA across early/mid/late groups yields $F = 1246.3$, $p < 10^{-6}$.
+
+\subsection{Unembedding Analysis}
+\label{sec:res_unembed}
+
+We examine which tokens the \cities truth direction promotes and suppresses in the unembedding matrix $\mW_U$, by computing $\mW_U \vd$ and sorting by magnitude.
+
+The top promoted tokens are: \texttt{Pyongyang}, \texttt{Tang}, \texttt{CITY}, \texttt{Cao}, \texttt{populace}, \texttt{Romeo}.
+The top suppressed tokens are: \texttt{Bermuda}, \texttt{Anchorage}, \texttt{Brett}, \texttt{Merrill}, \texttt{Arkham}.
+
+These are geographic and cultural tokens, not tokens related to truth or falsehood.
+The direction encodes associations between certain geographic regions, confirming that it conflates truth with domain-specific surface patterns.
+
+\subsection{PCA Reveals Pervasive Conflation}
+\label{sec:res_pca}
+
+To test whether conflation is specific to mean-difference directions or a general property of the representation space, we run PCA on the combined residual stream activations from all four primary datasets and compute correlations between each principal component and truth labels per dataset.
+
+Every single top-20 principal component shows conflated sign correlations across datasets.
+For example, PC1 has correlation $+0.102$ on \cities, $-0.121$ on \negcities, $-0.065$ on \companies, and $-0.336$ on \largerthan.
+PC12 has correlation $+0.125$ on \cities, $-0.138$ on \negcities, $+0.148$ on \companies, and $-0.240$ on \largerthan.
+No principal component consistently aligns with truth across all domains.
+This shows that \dirconf is not an artifact of mean-difference probing---it is a fundamental property of the representation space.
+
+\subsection{Statistical Significance}
+\label{sec:res_stats}
+
+All cross-dataset effect differences are highly significant (\tabref{tab:stats}).
+
+\begin{table}[t]
+    \centering
+    \caption{Effect sizes and $p$-values for cross-dataset intervention effect differences. All comparisons yield large effect sizes (Cohen's $d > 0.8$).}
+    \begin{tabular}{@{}lcc@{}}
+        \toprule
+        Comparison & Cohen's $d$ & $p$-value \\
+        \midrule
+        \cities vs.\ \negcities   & $0.826$ & $< 10^{-6}$ \\
+        \cities vs.\ \companies   & $1.266$ & $< 10^{-6}$ \\
+        \cities vs.\ \commonclaim & $1.448$ & $< 10^{-6}$ \\
+        \cities vs.\ \largerthan  & $2.035$ & $< 10^{-6}$ \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:stats}
+\end{table}
+
+The \cities vs.\ \negcities comparison (Cohen's $d = 0.826$) represents a large effect.
+The cross-domain comparisons are even larger, with the \cities vs.\ \largerthan comparison reaching $d = 2.035$.
+All $p$-values are below $10^{-6}$.

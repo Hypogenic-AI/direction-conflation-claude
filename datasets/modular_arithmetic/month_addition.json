@@ -1,0 +1,338 @@
+[
+  {
+    "prompt": "If the current month is January, then 1 month from now it will be",
+    "answer": " February",
+    "start_month": "January",
+    "offset": 1,
+    "result_month": "February"
+  },
+  {
+    "prompt": "If the current month is January, then 2 months from now it will be",
+    "answer": " March",
+    "start_month": "January",
+    "offset": 2,
+    "result_month": "March"
+  },
+  {
+    "prompt": "If the current month is January, then 3 months from now it will be",
+    "answer": " April",
+    "start_month": "January",
+    "offset": 3,
+    "result_month": "April"
+  },
+  {
+    "prompt": "If the current month is January, then 6 months from now it will be",
+    "answer": " July",
+    "start_month": "January",
+    "offset": 6,
+    "result_month": "July"
+  },
+  {
+    "prompt": "If the current month is February, then 1 month from now it will be",
+    "answer": " March",
+    "start_month": "February",
+    "offset": 1,
+    "result_month": "March"
+  },
+  {
+    "prompt": "If the current month is February, then 2 months from now it will be",
+    "answer": " April",
+    "start_month": "February",
+    "offset": 2,
+    "result_month": "April"
+  },
+  {
+    "prompt": "If the current month is February, then 3 months from now it will be",
+    "answer": " May",
+    "start_month": "February",
+    "offset": 3,
+    "result_month": "May"
+  },
+  {
+    "prompt": "If the current month is February, then 6 months from now it will be",
+    "answer": " August",
+    "start_month": "February",
+    "offset": 6,
+    "result_month": "August"
+  },
+  {
+    "prompt": "If the current month is March, then 1 month from now it will be",
+    "answer": " April",
+    "start_month": "March",
+    "offset": 1,
+    "result_month": "April"
+  },
+  {
+    "prompt": "If the current month is March, then 2 months from now it will be",
+    "answer": " May",
+    "start_month": "March",
+    "offset": 2,
+    "result_month": "May"
+  },
+  {
+    "prompt": "If the current month is March, then 3 months from now it will be",
+    "answer": " June",
+    "start_month": "March",
+    "offset": 3,
+    "result_month": "June"
+  },
+  {
+    "prompt": "If the current month is March, then 6 months from now it will be",
+    "answer": " September",
+    "start_month": "March",
+    "offset": 6,
+    "result_month": "September"
+  },
+  {
+    "prompt": "If the current month is April, then 1 month from now it will be",
+    "answer": " May",
+    "start_month": "April",
+    "offset": 1,
+    "result_month": "May"
+  },
+  {
+    "prompt": "If the current month is April, then 2 months from now it will be",
+    "answer": " June",
+    "start_month": "April",
+    "offset": 2,
+    "result_month": "June"
+  },
+  {
+    "prompt": "If the current month is April, then 3 months from now it will be",
+    "answer": " July",
+    "start_month": "April",
+    "offset": 3,
+    "result_month": "July"
+  },
+  {
+    "prompt": "If the current month is April, then 6 months from now it will be",
+    "answer": " October",
+    "start_month": "April",
+    "offset": 6,
+    "result_month": "October"
+  },
+  {
+    "prompt": "If the current month is May, then 1 month from now it will be",
+    "answer": " June",
+    "start_month": "May",
+    "offset": 1,
+    "result_month": "June"
+  },
+  {
+    "prompt": "If the current month is May, then 2 months from now it will be",
+    "answer": " July",
+    "start_month": "May",
+    "offset": 2,
+    "result_month": "July"
+  },
+  {
+    "prompt": "If the current month is May, then 3 months from now it will be",
+    "answer": " August",
+    "start_month": "May",
+    "offset": 3,
+    "result_month": "August"
+  },
+  {
+    "prompt": "If the current month is May, then 6 months from now it will be",
+    "answer": " November",
+    "start_month": "May",
+    "offset": 6,
+    "result_month": "November"
+  },
+  {
+    "prompt": "If the current month is June, then 1 month from now it will be",
+    "answer": " July",
+    "start_month": "June",
+    "offset": 1,
+    "result_month": "July"
+  },
+  {
+    "prompt": "If the current month is June, then 2 months from now it will be",
+    "answer": " August",
+    "start_month": "June",
+    "offset": 2,
+    "result_month": "August"
+  },
+  {
+    "prompt": "If the current month is June, then 3 months from now it will be",
+    "answer": " September",
+    "start_month": "June",
+    "offset": 3,
+    "result_month": "September"
+  },
+  {
+    "prompt": "If the current month is June, then 6 months from now it will be",
+    "answer": " December",
+    "start_month": "June",
+    "offset": 6,
+    "result_month": "December"
+  },
+  {
+    "prompt": "If the current month is July, then 1 month from now it will be",
+    "answer": " August",
+    "start_month": "July",
+    "offset": 1,
+    "result_month": "August"
+  },
+  {
+    "prompt": "If the current month is July, then 2 months from now it will be",
+    "answer": " September",
+    "start_month": "July",
+    "offset": 2,
+    "result_month": "September"
+  },
+  {
+    "prompt": "If the current month is July, then 3 months from now it will be",
+    "answer": " October",
+    "start_month": "July",
+    "offset": 3,
+    "result_month": "October"
+  },
+  {
+    "prompt": "If the current month is July, then 6 months from now it will be",
+    "answer": " January",
+    "start_month": "July",
+    "offset": 6,
+    "result_month": "January"
+  },
+  {
+    "prompt": "If the current month is August, then 1 month from now it will be",
+    "answer": " September",
+    "start_month": "August",
+    "offset": 1,
+    "result_month": "September"
+  },
+  {
+    "prompt": "If the current month is August, then 2 months from now it will be",
+    "answer": " October",
+    "start_month": "August",
+    "offset": 2,
+    "result_month": "October"
+  },
+  {
+    "prompt": "If the current month is August, then 3 months from now it will be",
+    "answer": " November",
+    "start_month": "August",
+    "offset": 3,
+    "result_month": "November"
+  },
+  {
+    "prompt": "If the current month is August, then 6 months from now it will be",
+    "answer": " February",
+    "start_month": "August",
+    "offset": 6,
+    "result_month": "February"
+  },
+  {
+    "prompt": "If the current month is September, then 1 month from now it will be",
+    "answer": " October",
+    "start_month": "September",
+    "offset": 1,
+    "result_month": "October"
+  },
+  {
+    "prompt": "If the current month is September, then 2 months from now it will be",
+    "answer": " November",
+    "start_month": "September",
+    "offset": 2,
+    "result_month": "November"
+  },
+  {
+    "prompt": "If the current month is September, then 3 months from now it will be",
+    "answer": " December",
+    "start_month": "September",
+    "offset": 3,
+    "result_month": "December"
+  },
+  {
+    "prompt": "If the current month is September, then 6 months from now it will be",
+    "answer": " March",
+    "start_month": "September",
+    "offset": 6,
+    "result_month": "March"
+  },
+  {
+    "prompt": "If the current month is October, then 1 month from now it will be",
+    "answer": " November",
+    "start_month": "October",
+    "offset": 1,
+    "result_month": "November"
+  },
+  {
+    "prompt": "If the current month is October, then 2 months from now it will be",
+    "answer": " December",
+    "start_month": "October",
+    "offset": 2,
+    "result_month": "December"
+  },
+  {
+    "prompt": "If the current month is October, then 3 months from now it will be",
+    "answer": " January",
+    "start_month": "October",
+    "offset": 3,
+    "result_month": "January"
+  },
+  {
+    "prompt": "If the current month is October, then 6 months from now it will be",
+    "answer": " April",
+    "start_month": "October",
+    "offset": 6,
+    "result_month": "April"
+  },
+  {
+    "prompt": "If the current month is November, then 1 month from now it will be",
+    "answer": " December",
+    "start_month": "November",
+    "offset": 1,
+    "result_month": "December"
+  },
+  {
+    "prompt": "If the current month is November, then 2 months from now it will be",
+    "answer": " January",
+    "start_month": "November",
+    "offset": 2,
+    "result_month": "January"
+  },
+  {
+    "prompt": "If the current month is November, then 3 months from now it will be",
+    "answer": " February",
+    "start_month": "November",
+    "offset": 3,
+    "result_month": "February"
+  },
+  {
+    "prompt": "If the current month is November, then 6 months from now it will be",
+    "answer": " May",
+    "start_month": "November",
+    "offset": 6,
+    "result_month": "May"
+  },
+  {
+    "prompt": "If the current month is December, then 1 month from now it will be",
+    "answer": " January",
+    "start_month": "December",
+    "offset": 1,
+    "result_month": "January"
+  },
+  {
+    "prompt": "If the current month is December, then 2 months from now it will be",
+    "answer": " February",
+    "start_month": "December",
+    "offset": 2,
+    "result_month": "February"
+  },
+  {
+    "prompt": "If the current month is December, then 3 months from now it will be",
+    "answer": " March",
+    "start_month": "December",
+    "offset": 3,
+    "result_month": "March"
+  },
+  {
+    "prompt": "If the current month is December, then 6 months from now it will be",
+    "answer": " June",
+    "start_month": "December",
+    "offset": 6,
+    "result_month": "June"
+  }
+]
